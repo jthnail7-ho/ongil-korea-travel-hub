@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f1b15">
+<meta name="description" content="서울한상 · Seoul Table — 한국어 / English / 日本語 / 中文 4개 언어 모바일 QR 메뉴 샘플">
+<title>서울한상 · Seoul Table — 다국어 QR 메뉴</title>
+<style>
+  :root{
+    --paper:#F6F0E2;
+    --paper-2:#EFE7D4;
+    --card:#FFFDF7;
+    --ink:#211C15;
+    --ink-2:#5B5244;
+    --ink-3:#8B8171;
+    --line:#E3D8C2;
+    --red:#B3362B;
+    --red-dk:#8E2A21;
+    --red-soft:#FBEDE9;
+    --green:#4C6A43;
+    --green-soft:#EBF3E4;
+    --gold:#B08D4B;
+    --shadow:0 8px 24px rgba(52,40,18,.08);
+    --serif:"Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:#15130f;
+    color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  html[lang="ja"] body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","IPAGothic","Noto Sans CJK JP","Noto Sans CJK KR",sans-serif}
+  html[lang="zh-Hans"] body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","WenQuanYi Zen Hei","Noto Sans CJK KR",sans-serif}
+  html[lang="ja"] .name,html[lang="ja"] .group-head h3,html[lang="ja"] .hero h1,html[lang="ja"] .sec-head h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif CJK KR",serif}
+  html[lang="zh-Hans"] .name,html[lang="zh-Hans"] .group-head h3,html[lang="zh-Hans"] .hero h1,html[lang="zh-Hans"] .sec-head h2{font-family:"Songti SC","SimSun","Noto Serif CJK SC","Noto Serif CJK KR",serif}
+
+  .phone{
+    position:relative;
+    width:100%;
+    max-width:430px;
+    margin:0 auto;
+    background:var(--paper);
+    background-image:radial-gradient(rgba(120,95,50,.045) 1px, transparent 1px);
+    background-size:14px 14px;
+    min-height:100vh;
+    box-shadow:0 0 90px rgba(0,0,0,.55);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,240,226,.93);
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(200,183,150,.55);
+    padding:calc(env(safe-area-inset-top, 0px) + 9px) 14px 9px;
+  }
+  .brandbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .seal{
+    width:31px;height:31px;flex:0 0 31px;border-radius:6px;
+    background:var(--red);color:#FFF6E8;
+    display:grid;place-items:center;
+    font-family:var(--serif);font-size:19px;font-weight:700;line-height:1;
+    box-shadow:inset 0 0 0 1.5px rgba(255,246,232,.35);
+    letter-spacing:0;
+  }
+  .brandtxt{display:flex;flex-direction:column;line-height:1.08;min-width:0}
+  .brand-name{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+  .brand-sub{font-size:9px;letter-spacing:.26em;color:var(--ink-3);margin-top:3px;font-weight:600}
+  .open{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:600;color:var(--green);
+    background:var(--green-soft);border:1px solid #CFE0C3;
+    padding:5px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .open i{width:6px;height:6px;border-radius:50%;background:#4E9A3C;display:inline-block;box-shadow:0 0 0 3px rgba(78,154,60,.18)}
+
+  .langbar{
+    display:flex;gap:3px;margin-top:9px;
+    background:rgba(33,28,21,.07);
+    border:1px solid rgba(200,183,150,.45);
+    padding:3px;border-radius:999px;
+  }
+  .lang-btn{
+    flex:1 1 0;appearance:none;border:0;background:transparent;
+    font:inherit;font-size:12px;font-weight:600;color:var(--ink-2);
+    padding:7px 2px;border-radius:999px;cursor:pointer;letter-spacing:.01em;
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+    white-space:nowrap;
+  }
+  .lang-btn.active{background:var(--ink);color:#F8F1E0;box-shadow:0 2px 8px rgba(33,28,21,.25)}
+  .lang-btn:not(.active):active{background:rgba(33,28,21,.1)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:238px;overflow:hidden;background:#2a2118}
+  .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(15,12,8,.06) 0%,rgba(15,12,8,.1) 40%,rgba(15,12,8,.86) 100%);
+  }
+  .hero-copy{position:absolute;left:18px;right:18px;bottom:48px;z-index:2;color:#FFF9EA}
+  .kicker{display:block;font-size:9.5px;letter-spacing:.32em;font-weight:700;opacity:.92;margin-bottom:7px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .hero h1{margin:0;font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.25;letter-spacing:.01em;text-shadow:0 1px 12px rgba(0,0,0,.35);text-wrap:balance}
+  .hero-tag{position:absolute;top:12px;right:12px;z-index:2;font-size:9px;letter-spacing:.18em;font-weight:700;color:#FFF7E6;background:rgba(20,16,10,.42);border:1px solid rgba(255,247,230,.3);padding:4px 8px;border-radius:999px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+
+  /* ---------- info card ---------- */
+  .infocard{
+    position:relative;z-index:3;margin:-26px 14px 0;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);
+    padding:13px 15px;display:flex;flex-direction:column;gap:7px;
+  }
+  .irow{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+  .irow .ic{flex:0 0 18px;text-align:center;font-size:13px;line-height:1.45}
+
+  /* ---------- menu ---------- */
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 18px 8px}
+  .sec-title{display:flex;align-items:baseline;gap:9px;min-width:0}
+  .sec-head h2{margin:0;font-family:var(--serif);font-size:24px;letter-spacing:.02em;font-weight:700}
+  .sec-sub{font-size:9.5px;letter-spacing:.3em;font-weight:700;color:var(--gold)}
+
+  .catbar{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none;-ms-overflow-style:none}
+  .catbar::-webkit-scrollbar{display:none}
+  .cat{
+    appearance:none;border:1px solid var(--line);background:rgba(255,253,247,.6);
+    font:inherit;font-size:12px;font-weight:600;color:var(--ink-2);
+    padding:7px 11px;border-radius:999px;white-space:nowrap;cursor:pointer;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+    display:inline-flex;align-items:center;gap:4px;
+  }
+  .cat.active{background:var(--ink);color:#F8F1E0;border-color:var(--ink)}
+  .cat.vegan{border-color:#C6DABB;color:var(--green);background:rgba(235,243,228,.7);flex:0 0 auto}
+  .cat.vegan.active{background:var(--green);border-color:var(--green);color:#F6FBEF}
+
+  .group-head{display:flex;align-items:center;gap:9px;margin:20px 18px 10px}
+  .group-head:first-child{margin-top:6px}
+  .group-head h3{margin:0;font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+  .group-head .gline{flex:1;height:1px;background:linear-gradient(90deg,var(--line),rgba(227,216,194,0))}
+  .group-head .gcount{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+
+  .menu-list{padding-bottom:4px}
+  .menu-list.fade{animation:fadeUp .3s ease both}
+  @keyframes fadeUp{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  .card{
+    margin:0 14px 15px;background:var(--card);
+    border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:0 5px 16px rgba(52,40,18,.055);
+  }
+  .card .media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#ddd2bb}
+  .card .media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .card:active .media img{transform:scale(1.02)}
+  .badge{
+    position:absolute;top:10px;left:10px;
+    font-size:10px;font-weight:800;letter-spacing:.08em;
+    padding:4px 9px;border-radius:7px;color:#FFF8EC;
+    background:var(--red);box-shadow:0 3px 8px rgba(0,0,0,.22);
+  }
+  .badge.vegan{background:var(--green)}
+  .card .body{padding:13px 15px 15px}
+  .name-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .names{min-width:0}
+  .name{margin:0;font-family:var(--serif);font-size:18px;line-height:1.28;font-weight:700;letter-spacing:.005em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+  .subname{font-size:11.5px;color:var(--ink-3);margin-top:3px;letter-spacing:.01em;word-break:keep-all}
+  .price{font-family:var(--serif);font-size:17.5px;font-weight:700;color:var(--red-dk);white-space:nowrap;letter-spacing:-.01em;padding-top:1px;font-variant-numeric:tabular-nums}
+  .desc{margin:8px 0 0;font-size:13px;line-height:1.58;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .chip{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:11px;font-weight:600;line-height:1.2;color:#6B5F4D;
+    background:#F5EFE0;border:1px solid #E8DDC7;
+    padding:4px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .chip .emo{font-size:11.5px;line-height:1}
+  .chip.spice{background:var(--red-soft);border-color:#F2D5CC;color:var(--red-dk)}
+  .chip.spice .pep{display:inline-flex;gap:0;letter-spacing:-.14em;padding-right:2px}
+  .chip.spice .pep i{font-style:normal;font-size:11px;line-height:1;opacity:.2;filter:grayscale(.85)}
+  .chip.spice .pep i.on{opacity:1;filter:none}
+  .chip.spice.s0{background:#F5EFE0;border-color:#E8DDC7;color:#6B5F4D}
+  .chip.spice.s0 .pep i{opacity:.16}
+  .chip.vegan{background:var(--green-soft);border-color:#C9DEBD;color:var(--green)}
+  .empty{margin:16px 18px 30px;padding:26px 16px;text-align:center;font-size:13px;color:var(--ink-3);border:1px dashed var(--line);border-radius:16px}
+
+  /* ---------- legend ---------- */
+  .panel{
+    margin:26px 14px 0;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:16px 16px 15px;box-shadow:0 5px 16px rgba(52,40,18,.05);
+  }
+  .panel h2{margin:0 0 6px;font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.02em;display:flex;align-items:baseline;gap:8px}
+  .panel h2 small{font-size:9px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+  .panel .intro{margin:0 0 12px;font-size:12px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+  .panel h3{margin:13px 0 7px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-3)}
+  .legend-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+  .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);background:#F8F3E6;border:1px solid #ECE2CD;border-radius:10px;padding:6px 8px}
+  .lg .emo{font-size:13px}
+  .spice-scale{display:flex;flex-wrap:wrap;gap:6px}
+  .spice-scale .chip{font-size:11px}
+  .footnote{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-3);line-height:1.5}
+  .price-note{margin:12px 18px 0;font-size:11px;color:var(--ink-3);text-align:center;letter-spacing:.01em}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:24px;background:var(--ink);color:#E9DFCB;padding:22px 20px calc(env(safe-area-inset-bottom, 0px) + 30px);text-align:center;position:relative}
+  footer::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 38%,var(--gold) 38%,var(--gold) 100%)}
+  .foot-brand{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.05em;color:#FAF3E1}
+  .foot-sub{font-size:10.5px;letter-spacing:.16em;color:#9E937C;margin-top:4px}
+  .foot-notice{margin:14px auto 0;font-size:12px;line-height:1.55;font-weight:600;color:#F1E7D2;max-width:300px;word-break:keep-all}
+  .foot-sample{margin:8px auto 0;font-size:10.5px;line-height:1.5;color:#9E937C;max-width:300px;word-break:keep-all}
+
+  @media (min-width:520px){
+    .phone{margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <header class="topbar">
+    <div class="brandbar">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">韓</span>
+        <div class="brandtxt">
+          <span class="brand-name" id="brandName">서울한상</span>
+          <span class="brand-sub" id="brandSub">SEOUL TABLE</span>
+        </div>
+      </div>
+      <span class="open"><i aria-hidden="true"></i><span data-i18n="open">영업 중</span></span>
+    </div>
+    <div class="langbar" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn active" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">English</button>
+      <button type="button" class="lang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh" lang="zh-Hans" aria-pressed="false">中文(简体)</button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="서울한상">
+    <img src="img/hero.jpg" alt="" fetchpriority="high">
+    <span class="hero-tag" aria-hidden="true">SAMPLE</span>
+    <div class="hero-copy">
+      <span class="kicker">SEOUL · KOREAN DINING</span>
+      <h1 data-i18n="tagline">한국인의 밥상, 그대로</h1>
+    </div>
+  </section>
+
+  <section class="infocard" aria-label="매장 정보">
+    <div class="irow"><span class="ic" aria-hidden="true">📍</span><span data-i18n="addr">서울 마포구 · 홍대입구역 도보 3분</span></div>
+    <div class="irow"><span class="ic" aria-hidden="true">🕒</span><span data-i18n="hours">매일 11:30 – 22:00 · 브레이크 15:00–17:00</span></div>
+    <div class="irow"><span class="ic" aria-hidden="true">💳</span><span data-i18n="pay">카드 · 간편결제 · 현금</span></div>
+  </section>
+
+  <div class="sec-head">
+    <div class="sec-title">
+      <h2 data-i18n="menuTitle">메뉴</h2>
+      <span class="sec-sub" aria-hidden="true">MENU</span>
+    </div>
+    <button type="button" class="cat vegan" id="veganToggle" aria-pressed="false">🌱 <span data-i18n="veganOnly">채식만</span></button>
+  </div>
+
+  <nav class="catbar" aria-label="메뉴 분류">
+    <button type="button" class="cat active" data-cat="all" data-i18n="catAll">전체</button>
+    <button type="button" class="cat" data-cat="sig" data-i18n="catSig">대표</button>
+    <button type="button" class="cat" data-cat="meal" data-i18n="catMeal">식사·찌개</button>
+    <button type="button" class="cat" data-cat="side" data-i18n="catSide">사이드</button>
+    <button type="button" class="cat" data-cat="drink" data-i18n="catDrink">음료</button>
+  </nav>
+
+  <main class="menu-list" id="menuList" aria-live="polite"></main>
+
+  <p class="price-note" data-i18n="priceNote">모든 가격은 원화(₩) 기준입니다.</p>
+
+  <section class="panel" aria-labelledby="legendTitle">
+    <h2 id="legendTitle"><span data-i18n="legendTitle">아이콘 안내</span> <small>GUIDE</small></h2>
+    <p class="intro" data-i18n="legendIntro">알레르기·원산지 정보는 참고용입니다. 정확한 내용은 주문 전 직원에게 확인해 주세요.</p>
+    <h3 data-i18n="iconTitle">재료 · 알레르기</h3>
+    <div class="legend-grid" id="legendGrid"></div>
+    <h3 data-i18n="spiceTitle">매운맛 단계</h3>
+    <div class="spice-scale" id="spiceScale"></div>
+    <p class="footnote" data-i18n="footerNotice">AI 초안 기반 · 알레르기/원산지는 매장 안내 기준</p>
+  </section>
+
+  <footer>
+    <div class="foot-brand">서울한상 · SEOUL TABLE</div>
+    <div class="foot-sub">KOREAN DINING · MAPO, SEOUL</div>
+    <p class="foot-notice" data-i18n="footerNotice">AI 초안 기반 · 알레르기/원산지는 매장 안내 기준</p>
+    <p class="foot-sample" data-i18n="footerSample">샘플 페이지 · 가상의 식당입니다.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ICONS = {
+    pork:  {e:"🐷", ko:"돼지고기", en:"Pork",   ja:"豚肉",   zh:"猪肉"},
+    beef:  {e:"🐮", ko:"소고기",   en:"Beef",   ja:"牛肉",   zh:"牛肉"},
+    egg:   {e:"🥚", ko:"계란",     en:"Egg",    ja:"卵",     zh:"鸡蛋"},
+    shrimp:{e:"🦐", ko:"새우",     en:"Shrimp", ja:"エビ",   zh:"虾"},
+    squid: {e:"🦑", ko:"오징어",   en:"Squid",  ja:"イカ",   zh:"鱿鱼"},
+    fish:  {e:"🐟", ko:"생선",     en:"Fish",   ja:"魚",     zh:"鱼"},
+    soy:   {e:"🫘", ko:"대두",     en:"Soy",    ja:"大豆",   zh:"大豆"},
+    wheat: {e:"🌾", ko:"밀",       en:"Wheat",  ja:"小麦",   zh:"小麦"},
+    vegan: {e:"🌱", ko:"비건",     en:"Vegan",  ja:"ヴィーガン", zh:"纯素"}
+  };
+  var ICON_ORDER = ["vegan","pork","beef","shrimp","squid","egg","fish","soy","wheat"];
+
+  var MENU = [
+    {
+      id:"bossam", cat:"sig", img:"img/bossam.jpg", price:42000, spice:1, badge:"best",
+      tags:["pork","soy","wheat","fish"],
+      name:{ko:"서울한상 보쌈 (2~3인분)", en:"Seoul Table Bossam (for 2–3)", ja:"ソウル韓相ポッサム（2〜3人前）", zh:"首尔韩桌包肉（2–3人份）"},
+      desc:{
+        ko:"간장·향신료에 삶아낸 삼겹살을 겉절이·보쌈김치와 쌈에 싸 먹는 대표 메뉴.",
+        en:"Tender slow-boiled pork belly wrapped in lettuce with fresh kimchi and ssamjang.",
+        ja:"じっくり煮た豚バラ肉を、ナパ巻き・キムチ・サムジャンと一緒に葉物で包んで。",
+        zh:"慢煮五花肉，配新鲜泡菜与包饭酱，用生菜包着吃。"
+      }
+    },
+    {
+      id:"bulgogi", cat:"sig", img:"img/bulgogi.jpg", price:26000, spice:0, badge:null,
+      tags:["beef","soy","wheat"],
+      name:{ko:"직화 불고기 (2인분)", en:"Flame-Grilled Bulgogi (for 2)", ja:"直火プルコギ（2人前）", zh:"炭火烤牛肉（2人份）"},
+      desc:{
+        ko:"간장 양념에 재운 소고기를 직화로 구워 낸 달큰한 메인 요리.",
+        en:"Soy-marinated beef seared over an open flame — sweet, savory and smoky.",
+        ja:"醤油ダレに漬けた牛肉を直火で香ばしく焼き上げた甘辛い一品。",
+        zh:"酱油腌制的牛肉经明火烤制，咸甜鲜香。"
+      }
+    },
+    {
+      id:"samgyeopsal", cat:"sig", img:"img/samgyeopsal.jpg", price:18000, spice:0, badge:null,
+      tags:["pork","soy"],
+      name:{ko:"숯불 삼겹살 (200g)", en:"Charcoal-Grilled Pork Belly (200 g)", ja:"炭火サムギョプサル（200g）", zh:"炭烤五花肉（200克）"},
+      desc:{
+        ko:"두툼한 생삼겹살을 참숯에 구워 쌈과 파절이에 곁들이는 메뉴.",
+        en:"Thick-cut pork belly grilled over charcoal, served with lettuce wraps and scallion salad.",
+        ja:"厚切り生豚バラ肉を炭火で焼き、サンチュと薬味ネギを添えて。",
+        zh:"厚切鲜五花肉炭火烤制，配生菜与葱丝。"
+      }
+    },
+    {
+      id:"kimchi-jjigae", cat:"meal", img:"img/kimchi-jjigae.jpg", price:11000, spice:2, badge:null,
+      tags:["pork","soy","wheat","fish"],
+      name:{ko:"김치찌개", en:"Kimchi Stew", ja:"キムチチゲ", zh:"泡菜汤"},
+      desc:{
+        ko:"잘 익은 김치와 돼지고기를 끓인 얼큰한 찌개, 공기밥 포함.",
+        en:"Spicy stew of well-ripened kimchi and pork, served with a bowl of rice.",
+        ja:"熟成キムチと豚肉を煮込んだピリ辛チゲ。ご飯付き。",
+        zh:"熟成泡菜与猪肉炖煮的香辣汤，含米饭。"
+      }
+    },
+    {
+      id:"doenjang-jjigae", cat:"meal", img:"img/doenjang-jjigae.jpg", price:10000, spice:1, badge:null,
+      tags:["soy","wheat","fish"],
+      name:{ko:"된장찌개", en:"Soybean Paste Stew", ja:"テンジャンチゲ（味噌チゲ）", zh:"大酱汤"},
+      desc:{
+        ko:"구수한 된장에 두부와 제철 채소를 넣어 끓인 찌개, 공기밥 포함.",
+        en:"Savory soybean paste stew with tofu and seasonal vegetables, served with rice.",
+        ja:"香り豊かな味噌に豆腐と旬の野菜を煮込んだチゲ。ご飯付き。",
+        zh:"醇香大酱搭配豆腐与时令蔬菜，含米饭。"
+      }
+    },
+    {
+      id:"bibimbap", cat:"meal", img:"img/bibimbap.jpg", price:13000, spice:1, badge:null,
+      tags:["beef","egg","soy","wheat"],
+      name:{ko:"서울 비빔밥", en:"Seoul Bibimbap", ja:"ソウルビビンバ", zh:"首尔拌饭"},
+      desc:{
+        ko:"소고기·나물·계란을 고추장과 비벼 먹는 한 그릇.",
+        en:"Beef, seasoned greens and a fried egg over rice, mixed with gochujang.",
+        ja:"牛肉・ナムル・卵をご飯にのせ、コチュジャンで混ぜていただく一皿。",
+        zh:"牛肉、时蔬与鸡蛋盖饭，拌入辣椒酱享用。"
+      }
+    },
+    {
+      id:"vegan-bibimbap", cat:"meal", img:"img/vegan-bibimbap.jpg", price:13000, spice:1, badge:"vegan",
+      tags:["vegan","soy"],
+      name:{ko:"채식 비빔밥", en:"Vegan Bibimbap", ja:"ヴィーガンビビンバ", zh:"素食拌饭"},
+      desc:{
+        ko:"두부와 제철 나물만으로 담아낸 비건 메뉴 (고기·계란·어류 없음).",
+        en:"Tofu and seasonal greens only — no meat, egg, fish or dairy.",
+        ja:"豆腐と旬のナムルのみのヴィーガン献立（肉・卵・魚介不使用）。",
+        zh:"仅以豆腐与时令蔬菜制成（不含肉、蛋、鱼）。"
+      }
+    },
+    {
+      id:"haemul-pajeon", cat:"side", img:"img/haemul-pajeon.jpg", price:19000, spice:0, badge:null,
+      tags:["shrimp","squid","egg","wheat","soy"],
+      name:{ko:"해물파전", en:"Seafood Scallion Pancake", ja:"海鮮チヂミ", zh:"海鲜葱饼"},
+      desc:{
+        ko:"쪽파와 새우·오징어를 반죽에 넣어 바삭하게 부친 전.",
+        en:"Crispy pancake with scallions, shrimp and squid — perfect for sharing.",
+        ja:"ネギ・エビ・イカを生地に入れてサクッと焼き上げた一品。",
+        zh:"小葱、虾与鱿鱼入面糊煎至金黄酥脆。"
+      }
+    },
+    {
+      id:"tteokbokki", cat:"side", img:"img/tteokbokki.jpg", price:9000, spice:3, badge:null,
+      tags:["fish","wheat","soy"],
+      name:{ko:"즉석 떡볶이 (2인분)", en:"Tteokbokki (Spicy Rice Cakes, for 2)", ja:"トッポッキ（2人前）", zh:"炒年糕（2人份）"},
+      desc:{
+        ko:"쫄깃한 떡과 어묵을 매콤달콤한 고추장 양념에 볶은 국민 간식.",
+        en:"Chewy rice cakes and fish cakes in a sweet-and-spicy gochujang sauce.",
+        ja:"もちもちの餅と練り物を甘辛いコチュジャンソースで炒めた定番おやつ。",
+        zh:"软糯年糕与鱼饼裹上甜辣辣椒酱。"
+      }
+    },
+    {
+      id:"sikhye", cat:"drink", img:"img/sikhye.jpg", price:5000, spice:0, badge:null,
+      tags:["vegan"],
+      name:{ko:"식혜", en:"Sikhye (Sweet Rice Punch)", ja:"食醯（シッケ）", zh:"食醯（甜米露）"},
+      desc:{
+        ko:"엿기름으로 삭힌 전통 쌀 음료, 은은한 단맛의 무알코올 음료.",
+        en:"Traditional fermented rice drink — lightly sweet, served cold, no alcohol.",
+        ja:"伝統的な発酵米飲料。やさしい甘さのノンアルコールドリンク。",
+        zh:"传统发酵米饮，清甜爽口，不含酒精。"
+      }
+    }
+  ];
+
+  var I18N = {
+    ko: {
+      docTitle:"서울한상 · Seoul Table — 다국어 QR 메뉴",
+      brandMain:"서울한상", brandSub:"SEOUL TABLE",
+      open:"영업 중",
+      tagline:"한국인의 밥상, 그대로",
+      addr:"서울 마포구 · 홍대입구역 도보 3분",
+      hours:"매일 11:30 – 22:00 · 브레이크 15:00–17:00",
+      pay:"카드 · 간편결제 · 현금",
+      menuTitle:"메뉴",
+      catAll:"전체", catSig:"대표", catMeal:"식사·찌개", catSide:"사이드", catDrink:"음료",
+      veganOnly:"채식만",
+      groups:{sig:"대표 메뉴", meal:"식사 · 찌개", side:"사이드 · 안주", drink:"음료"},
+      legendTitle:"아이콘 안내",
+      legendIntro:"알레르기·원산지 정보는 참고용입니다. 정확한 내용은 주문 전 직원에게 확인해 주세요.",
+      iconTitle:"재료 · 알레르기",
+      spiceTitle:"매운맛 단계",
+      spice0:"안 매움", spice1:"순한 맵기", spice2:"보통 맵기", spice3:"아주 매움",
+      priceNote:"모든 가격은 원화(₩) 기준입니다.",
+      footerNotice:"AI 초안 기반 · 알레르기/원산지는 매장 안내 기준",
+      footerSample:"샘플 페이지 · 가상의 식당 '서울한상'입니다. 실제 납품 시 매장 정보로 교체됩니다.",
+      noResult:"표시할 메뉴가 없습니다.",
+      badge:{best:"대표", vegan:"비건"}
+    },
+    en: {
+      docTitle:"Seoul Table — Multilingual QR Menu",
+      brandMain:"Seoul Table", brandSub:"서울한상",
+      open:"Open now",
+      tagline:"A Korean table, served as it is",
+      addr:"Mapo-gu, Seoul · 3 min from Hongik Univ. Station",
+      hours:"Daily 11:30 – 22:00 · Break 15:00–17:00",
+      pay:"Cards · Mobile pay · Cash",
+      menuTitle:"Menu",
+      catAll:"All", catSig:"Signature", catMeal:"Meals & Stews", catSide:"Sides", catDrink:"Drinks",
+      veganOnly:"Vegan only",
+      groups:{sig:"Signature Dishes", meal:"Meals & Stews", side:"Sides & Snacks", drink:"Drinks"},
+      legendTitle:"Icon guide",
+      legendIntro:"Allergy and origin information is a guide only. Please ask our staff before ordering.",
+      iconTitle:"Ingredients & allergens",
+      spiceTitle:"Spice level",
+      spice0:"Not spicy", spice1:"Mild", spice2:"Medium", spice3:"Very spicy",
+      priceNote:"All prices in Korean Won (₩).",
+      footerNotice:"AI-assisted draft · Allergy & origin information follows in-store notice.",
+      footerSample:"Sample page · Fictional restaurant. Real orders use the restaurant’s own details.",
+      noResult:"No menu items to show.",
+      badge:{best:"BEST", vegan:"VEGAN"}
+    },
+    ja: {
+      docTitle:"ソウル韓相 — 多言語QRメニュー",
+      brandMain:"ソウル韓相", brandSub:"SEOUL TABLE",
+      open:"営業中",
+      tagline:"韓国の食卓を、そのまま。",
+      addr:"ソウル市麻浦区 · 弘大入口駅より徒歩3分",
+      hours:"毎日 11:30 – 22:00 · 休憩 15:00–17:00",
+      pay:"カード · 電子決済 · 現金",
+      menuTitle:"メニュー",
+      catAll:"すべて", catSig:"看板", catMeal:"ご飯・チゲ", catSide:"サイド", catDrink:"お飲み物",
+      veganOnly:"ヴィーガンのみ",
+      groups:{sig:"看板メニュー", meal:"ご飯・チゲ", side:"サイド・おつまみ", drink:"お飲み物"},
+      legendTitle:"アイコンについて",
+      legendIntro:"アレルギー・原産地情報は目安です。ご注文前にスタッフへご確認ください。",
+      iconTitle:"材料・アレルギー",
+      spiceTitle:"辛さの目安",
+      spice0:"辛くない", spice1:"マイルド", spice2:"中辛", spice3:"激辛",
+      priceNote:"価格はすべて韓国ウォン（₩）表示です。",
+      footerNotice:"AI下書きをベースに作成 · アレルギー／原産地は店舗の案内が基準です。",
+      footerSample:"サンプルページ · 架空の飲食店です。実際の納品時は店舗情報に差し替わります。",
+      noResult:"表示できるメニューがありません。",
+      badge:{best:"看板", vegan:"ヴィーガン"}
+    },
+    zh: {
+      docTitle:"首尔韩桌 — 多语言二维码菜单",
+      brandMain:"首尔韩桌", brandSub:"SEOUL TABLE",
+      open:"营业中",
+      tagline:"原汁原味的韩国餐桌",
+      addr:"首尔市麻浦区 · 弘大入口站步行3分钟",
+      hours:"每日 11:30 – 22:00 · 午休 15:00–17:00",
+      pay:"银行卡 · 移动支付 · 现金",
+      menuTitle:"菜单",
+      catAll:"全部", catSig:"招牌", catMeal:"主食·汤锅", catSide:"小吃", catDrink:"饮品",
+      veganOnly:"仅看纯素",
+      groups:{sig:"招牌菜", meal:"主食 · 汤锅", side:"小吃 · 下酒菜", drink:"饮品"},
+      legendTitle:"图标说明",
+      legendIntro:"过敏原与原产地信息仅供参考，点餐前请向店员确认。",
+      iconTitle:"食材 · 过敏原",
+      spiceTitle:"辣度",
+      spice0:"不辣", spice1:"微辣", spice2:"中辣", spice3:"特辣",
+      priceNote:"所有价格均以韩元（₩）计。",
+      footerNotice:"基于 AI 初稿 · 过敏原／原产地以店内提示为准",
+      footerSample:"示例页面 · 虚拟餐厅，实际交付时替换为店铺信息。",
+      noResult:"暂无可显示的菜单。",
+      badge:{best:"招牌", vegan:"纯素"}
+    }
+  };
+
+  var lang = "ko";
+  var cat = "all";
+  var veganOnly = false;
+
+  var $ = function(sel){ return document.querySelector(sel); };
+  var $$ = function(sel){ return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  function pickInitialLang(){
+    var q = "";
+    try { q = new URLSearchParams(location.search).get("lang") || ""; } catch(e){}
+    q = q.toLowerCase();
+    if (q === "ko" || q === "en" || q === "ja" || q === "zh" || q === "zh-hans" || q === "zh-cn") return q.indexOf("zh") === 0 ? "zh" : q;
+    var saved = "";
+    try { saved = localStorage.getItem("seoultable-lang") || ""; } catch(e){}
+    if (saved === "ko" || saved === "en" || saved === "ja" || saved === "zh") return saved;
+    var nav = (navigator.language || "ko").toLowerCase();
+    if (nav.indexOf("ja") === 0) return "ja";
+    if (nav.indexOf("zh") === 0) return "zh";
+    if (nav.indexOf("en") === 0) return "en";
+    return "ko";
+  }
+
+  function applyStatic(){
+    var L = I18N[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
+    document.title = L.docTitle;
+    $("#brandName").textContent = L.brandMain;
+    $("#brandSub").textContent = L.brandSub;
+    $$("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if (L[k] !== undefined) el.textContent = L[k];
+    });
+    $$(".lang-btn").forEach(function(b){
+      var on = b.getAttribute("data-lang") === lang;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $$(".cat[data-cat]").forEach(function(b){
+      var on = b.getAttribute("data-cat") === cat;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var vt = $("#veganToggle");
+    if (vt){
+      vt.classList.toggle("active", veganOnly);
+      vt.setAttribute("aria-pressed", veganOnly ? "true" : "false");
+    }
+  }
+
+  function chipHTML(key){
+    var ic = ICONS[key];
+    return '<span class="chip' + (key === "vegan" ? " vegan" : "") + '"><span class="emo" aria-hidden="true">' + ic.e + '</span><span>' + ic[lang] + '</span></span>';
+  }
+
+  function spiceChipHTML(level, withPeppers){
+    var L = I18N[lang];
+    var peps = "";
+    if (withPeppers){
+      peps = '<span class="pep" aria-hidden="true">';
+      for (var i = 0; i < 3; i++) peps += '<i class="' + (i < level ? "on" : "") + '">🌶️</i>';
+      peps += '</span>';
+    }
+    return '<span class="chip spice s' + level + '">' + peps + '<span>' + L["spice" + level] + '</span></span>';
+  }
+
+  function cardHTML(it){
+    var L = I18N[lang];
+    var name = it.name[lang];
+    var sub = lang === "ko" ? it.name.en : it.name.ko;
+    var badge = "";
+    if (it.badge){
+      badge = '<span class="badge ' + it.badge + '">' + (it.badge === "vegan" ? "🌱 " : "") + L.badge[it.badge] + '</span>';
+    }
+    var chips = [spiceChipHTML(it.spice, true)].concat(it.tags.map(chipHTML)).join("");
+    return '<article class="card" data-id="' + it.id + '">' +
+      '<div class="media"><img src="' + it.img + '" alt="' + name.replace(/"/g, "&quot;") + '" loading="lazy">' + badge + '</div>' +
+      '<div class="body">' +
+        '<div class="name-row">' +
+          '<div class="names"><h4 class="name">' + name + '</h4><div class="subname">' + sub + '</div></div>' +
+          '<div class="price">₩' + it.price.toLocaleString("en-US") + '</div>' +
+        '</div>' +
+        '<p class="desc">' + it.desc[lang] + '</p>' +
+        '<div class="chips">' + chips + '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderMenu(){
+    var L = I18N[lang];
+    var list = $("#menuList");
+    var items = MENU.filter(function(it){
+      return (cat === "all" || it.cat === cat) && (!veganOnly || it.tags.indexOf("vegan") !== -1);
+    });
+    var groups = cat === "all" ? ["sig", "meal", "side", "drink"] : [cat];
+    var html = "";
+    var count = 0;
+    groups.forEach(function(g){
+      var gi = items.filter(function(it){ return it.cat === g; });
+      if (!gi.length) return;
+      html += '<div class="group-head"><h3>' + L.groups[g] + '</h3><span class="gline"></span><span class="gcount">' + gi.length + '</span></div>';
+      gi.forEach(function(it){ html += cardHTML(it); count++; });
+    });
+    if (!count) html = '<div class="empty">' + L.noResult + '</div>';
+    list.innerHTML = html;
+    list.classList.remove("fade");
+    void list.offsetWidth;
+    list.classList.add("fade");
+  }
+
+  function renderLegend(){
+    var grid = $("#legendGrid");
+    var scale = $("#spiceScale");
+    var used = {};
+    MENU.forEach(function(it){ it.tags.forEach(function(t){ used[t] = true; }); });
+    grid.innerHTML = ICON_ORDER.filter(function(k){ return used[k]; }).map(function(k){
+      return '<span class="lg"><span class="emo" aria-hidden="true">' + ICONS[k].e + '</span><span>' + ICONS[k][lang] + '</span></span>';
+    }).join("");
+    var out = "";
+    for (var i = 0; i < 4; i++){
+      if (i === 0){
+        out += '<span class="chip spice s0"><span>' + I18N[lang].spice0 + '</span></span>';
+      } else {
+        out += spiceChipHTML(i, false).replace('<span>' + I18N[lang]["spice" + i] + '</span>', '<span>' + new Array(i + 1).join("🌶️") + " " + I18N[lang]["spice" + i] + '</span>');
+      }
+    }
+    scale.innerHTML = out;
+  }
+
+  function setLang(next){
+    lang = next;
+    try { localStorage.setItem("seoultable-lang", lang); } catch(e){}
+    applyStatic();
+    renderLegend();
+    renderMenu();
+  }
+
+  function bind(){
+    $$(".lang-btn").forEach(function(b){
+      b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+    });
+    $$(".cat[data-cat]").forEach(function(b){
+      b.addEventListener("click", function(){
+        cat = b.getAttribute("data-cat");
+        applyStatic();
+        renderMenu();
+      });
+    });
+    $("#veganToggle").addEventListener("click", function(){
+      veganOnly = !veganOnly;
+      applyStatic();
+      renderMenu();
+    });
+  }
+
+  lang = pickInitialLang();
+  bind();
+  applyStatic();
+  renderLegend();
+  renderMenu();
+})();
+</script>
+</body>
+</html>

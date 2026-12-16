@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ONGIL · Korea Travel Hub</title>
+<meta name="description" content="Korea travel hub: one-day routes, four-language local shop menus, stays, eSIM and luggage partners, and survival basics for visitors. We point you to the right place — booking and payment stay with the partner.">
+<meta name="theme-color" content="#17150f">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ONGIL">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#faf6ee; --ink:#17150f; --ink2:#2b2820; --muted:#6f665a; --line:#e7ddca;
+    --card:#fffdf8; --accent:#c4452a; --accent-d:#a5371f; --green:#0f6455; --gold:#a97a22;
+    --radius:18px; --shadow:0 1px 2px rgba(23,21,15,.04),0 8px 24px rgba(23,21,15,.06);
+    --font:'Pretendard','Noto Sans CJK KR','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --serif:'Hahmlet','Noto Serif CJK KR','Noto Serif KR',Georgia,'Times New Roman',serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.25}
+  p{margin:0}
+  ul,ol{margin:0;padding:0;list-style:none}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(250,246,238,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+  .topbar-in{display:flex;align-items:center;gap:16px;height:64px}
+  .install{border:0;background:var(--accent);color:#fff8ee;border-radius:999px;font-family:var(--font);font-size:12.5px;font-weight:700;padding:7px 13px;cursor:pointer;white-space:nowrap;display:none}
+  .install.on{display:inline-block}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:1;min-width:0}
+  .mark{width:34px;height:34px;border-radius:11px;background:var(--ink);color:#f6efe1;display:grid;place-items:center;font-family:var(--serif);font-size:17px;font-weight:700;flex:none}
+  .brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand-name{font-weight:800;font-size:16px;letter-spacing:.02em}
+  .brand-sub{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .langs{display:flex;gap:2px;background:#efe6d5;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .langs button{border:0;background:transparent;font-family:var(--font);font-size:12.5px;font-weight:600;color:#6b6255;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .langs button[aria-pressed="true"]{background:var(--ink);color:#fbf4e7}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--ink);color:#f7f0e2;padding:54px 0 46px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:0;background:
+     radial-gradient(680px 320px at 88% -10%, rgba(196,69,42,.42), transparent 62%),
+     radial-gradient(560px 300px at 6% 110%, rgba(15,100,85,.40), transparent 60%);pointer-events:none}
+  .hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(247,240,226,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(247,240,226,.045) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 78%);pointer-events:none}
+  .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:end}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:#e8b9a6;text-transform:uppercase;margin-bottom:16px}
+  .eyebrow:before{content:"";width:22px;height:1px;background:#c4452a}
+  h1{font-family:var(--serif);font-size:clamp(30px,4.1vw,50px);letter-spacing:-.01em;line-height:1.14}
+  h1 em{font-style:normal;color:#f0b49c}
+  .hero-sub{margin-top:18px;font-size:15.5px;color:#cfc6b6;max-width:56ch}
+  .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 20px;font-size:14.5px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--font)}
+  .btn-primary{background:#f3e8d5;color:var(--ink)}
+  .btn-primary:hover{background:#fff6e6}
+  .btn-ghost{background:transparent;color:#f0e7d7;border-color:rgba(247,240,226,.32)}
+  .btn-ghost:hover{border-color:rgba(247,240,226,.6)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .chip{font-size:12px;font-weight:600;color:#ded4c3;background:rgba(247,240,226,.08);border:1px solid rgba(247,240,226,.16);border-radius:999px;padding:6px 12px}
+  .chip b{color:#f0b49c;font-weight:700}
+  .how{border-left:1px solid rgba(247,240,226,.16);padding-left:26px;display:grid;gap:18px}
+  .how h4{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#a79c8b;font-weight:700}
+  .how ol{counter-reset:s;display:grid;gap:14px}
+  .how li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+  .how li:before{content:counter(s);width:24px;height:24px;border-radius:50%;border:1px solid rgba(247,240,226,.3);display:grid;place-items:center;font-size:12px;font-weight:700;color:#f0b49c;margin-top:1px}
+  .how b{display:block;font-size:13.5px;color:#f7f0e2}
+  .how span{font-size:12.5px;color:#b8ae9d}
+
+  /* ---------- tabs ---------- */
+  .tabsbar{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:55;background:rgba(250,246,238,.98);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .tabs{display:flex;gap:6px;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;border:1px solid transparent;background:transparent;font-family:var(--font);font-size:14px;font-weight:700;color:#6f665a;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+  .tab .n{font-size:11px;font-weight:700;color:#a09585}
+  .tab[aria-selected="true"]{background:var(--ink);color:#fbf4e7;border-color:var(--ink)}
+  .tab[aria-selected="true"] .n{color:#e8b9a6}
+  .tab:hover:not([aria-selected="true"]){border-color:var(--line);background:#fffdf8}
+
+  /* ---------- sections ---------- */
+  main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .panel{padding:44px 0 10px;display:none}
+  .panel.on{display:block;animation:fade .28s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-head{max-width:74ch;margin-bottom:26px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(23px,2.9vw,33px)}
+  .sec-head p{margin-top:10px;color:var(--muted);font-size:14.5px}
+  .disc{display:grid;grid-template-columns:auto 1fr;gap:12px;background:#fff8ec;border:1px solid #ecd9b6;border-left:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin-bottom:22px;font-size:13px;color:#54493a}
+  .disc .ic{font-size:16px;line-height:1.4}
+  .disc b{color:#8a5c12}
+  .legal-strip{font-size:12px;color:var(--muted);border-top:1px dashed var(--line);margin-top:26px;padding-top:14px}
+  .minihead{font-family:var(--serif);font-size:21px;letter-spacing:-.01em;margin:30px 0 14px}
+
+  /* ---------- six categories ---------- */
+  .catblock{margin:6px 0 34px}
+  .catblock .hh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .catblock h3{font-family:var(--serif);font-size:21px;letter-spacing:-.01em}
+  .catblock .hh span{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9a9082}
+  .catblock .ss{margin-top:7px;font-size:13px;color:var(--muted);max-width:78ch}
+  .catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:13px;margin-top:16px}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px 13px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;position:relative}
+  .cat:hover{border-color:#d8cab0}
+  .cat .ch{display:flex;align-items:center;gap:9px;padding-right:26px}
+  .cat .ic{width:33px;height:33px;border-radius:10px;display:grid;place-items:center;background:#f2ebdd;font-size:17px;flex:none}
+  .cat h4{font-size:14.5px;line-height:1.25}
+  .cat .no{position:absolute;top:13px;right:14px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#b4a892;font-variant-numeric:tabular-nums}
+  .cat .d{font-size:12.5px;color:#6b6255;line-height:1.5;flex:1}
+  .cat .parts{display:flex;flex-wrap:wrap;gap:6px}
+  .cat .parts .pbtn{font-size:11.5px;padding:5px 9px;border-radius:8px;gap:4px}
+  .cat .go{align-self:flex-start;border:0;background:none;padding:2px 0;font-family:var(--font);font-size:12px;font-weight:700;color:var(--accent);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .cat .go:hover{color:var(--accent-d);text-decoration:underline}
+
+  /* ---------- partner slot sections ---------- */
+  .slots{margin-top:38px;scroll-margin-top:150px}
+  .slots > .sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .slots > .sh h3{font-family:var(--serif);font-size:22px;letter-spacing:-.01em}
+  .slots > .sh .tg2{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a5c12;background:#fdf1d8;border:1px solid #ecd9b6;border-radius:999px;padding:3px 9px}
+  .slots > .ss{margin-top:8px;font-size:13px;color:var(--muted);max-width:80ch}
+  .slotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:15px;margin-top:16px}
+  .slot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+  .slot .hh{display:flex;align-items:center;gap:10px}
+  .slot .hh .ic{width:36px;height:36px;border-radius:11px;background:#f2ebdd;display:grid;place-items:center;font-size:18px;flex:none}
+  .slot h4{font-size:15.5px;line-height:1.25}
+  .slot .meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .slot .why{font-size:12.5px;color:#4a4436;line-height:1.5}
+  .slot .kv{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:2px;padding-top:9px;border-top:1px solid var(--line)}
+  .slot .kv div{display:flex;flex-direction:column;gap:1px}
+  .slot .kv dt{font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:#9a9082;font-weight:800}
+  .slot .kv dd{margin:0;font-size:12.5px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .slot .parts{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:10px}
+
+  /* ---------- course cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .cover{position:relative;height:112px;background:var(--g,linear-gradient(135deg,#2b2820,#4a4436));display:flex;align-items:flex-end;padding:12px 16px}
+  .cover:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:14px 14px;opacity:.5}
+  .cover .emoji{position:absolute;right:12px;top:6px;font-size:46px;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.28));z-index:1}
+  .cover .pill{position:relative;z-index:1;font-size:11px;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.9);color:#2b2820;border-radius:999px;padding:4px 10px}
+  .course-body{padding:16px 17px 17px;display:flex;flex-direction:column;flex:1}
+  .course-body h3{font-size:18.5px;letter-spacing:-.01em}
+  .area{margin-top:6px;font-size:12.5px;color:var(--muted)}
+  .facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .facts div{display:flex;flex-direction:column;gap:1px}
+  .facts dt{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#9a9082;font-weight:700}
+  .facts dd{margin:0;font-size:12.5px;font-weight:600;color:var(--ink2)}
+  .route{margin-top:12px;display:grid;gap:9px;flex:1}
+  .route li{display:grid;grid-template-columns:48px 1fr;gap:9px;font-size:13px;line-height:1.5;color:#443f35}
+  .route li .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:11.5px;color:var(--accent);padding-top:2px}
+  .partners{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+  .partners .lbl{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#9a9082;font-weight:700;margin-bottom:8px}
+  .pbtns{display:flex;flex-wrap:wrap;gap:7px}
+  .pbtn{display:inline-flex;align-items:baseline;gap:5px;border:1px solid #d9cdb6;background:#fffefa;color:var(--ink);border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;font-family:var(--font)}
+  .pbtn:hover{border-color:var(--ink);background:#fff}
+  .pbtn sup{font-size:8.5px;font-weight:700;letter-spacing:.04em;color:var(--gold);text-transform:uppercase}
+  .pbtn small{font-weight:500;color:var(--muted);font-size:11px}
+
+  /* ---------- spots ---------- */
+  .spot{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .spot-cover{height:104px;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--g)}
+  .spot-cover .emoji{font-size:40px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+  .demo{position:absolute;top:10px;left:12px;font-size:9.5px;font-weight:800;letter-spacing:.12em;background:rgba(23,21,15,.82);color:#f7f0e2;border-radius:5px;padding:3px 7px}
+  .spot-body{padding:15px 16px 16px;display:flex;flex-direction:column;flex:1}
+  .spot-body h3{font-size:17px}
+  .spot-body .meta{margin-top:5px;font-size:12.5px;color:var(--muted)}
+  .spot-body .hrs{margin-top:10px;font-size:12.5px;color:var(--ink2);display:flex;gap:7px;align-items:flex-start}
+  .spot-body .hrs b{font-weight:700;color:#9a9082;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px;flex:none}
+  .spot-body .hl{margin-top:8px;font-size:12.5px;color:#5d5445;line-height:1.5}
+  .spot-body .btn-menu{margin-top:14px;align-self:flex-start;border:1px solid var(--ink);background:var(--ink);color:#fbf4e7;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font)}
+  .spot-body .btn-menu:hover{background:#2b2820}
+  .spot-body .spot-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .spot-body .spot-links .btn-menu{margin-top:0}
+  .spot-body .btn-sample{align-self:flex-start;border:1px solid #d9cdb6;background:#fffefa;color:var(--ink);border-radius:10px;padding:9px 13px;font-size:12.5px;font-weight:700;text-decoration:none;font-family:var(--font);display:inline-flex;align-items:center;gap:5px}
+  .spot-body .btn-sample:hover{border-color:var(--ink);background:#fff}
+  .b2b{margin-top:26px;background:var(--ink);color:#f2ead9;border-radius:var(--radius);padding:26px 26px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+  .b2b h3{font-family:var(--serif);font-size:22px}
+  .b2b p{margin-top:8px;font-size:13.5px;color:#c3b9a7;max-width:62ch}
+  .b2b .btn-primary{white-space:nowrap}
+
+  /* ---------- survival ---------- */
+  .skgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .sk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;box-shadow:var(--shadow)}
+  .sk .hd{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .sk .hd .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f2ebdd;font-size:17px;flex:none}
+  .sk h3{font-size:15.5px}
+  .sk p{font-size:13.5px;color:#443f35}
+  .sk .tip{margin-top:11px;font-size:12.5px;color:#7a5a1a;background:#fdf6e6;border-radius:9px;padding:9px 11px;border-left:3px solid #d9ab4a}
+  .emg{margin-bottom:20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .emg h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9a9082;margin-bottom:12px}
+  .emg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+  .emg a{display:flex;flex-direction:column;gap:1px;text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:#fffdf8}
+  .emg a:hover{border-color:var(--accent);background:#fff8f4}
+  .emg b{font-size:18px;font-variant-numeric:tabular-nums;color:var(--accent);letter-spacing:.02em}
+  .emg span{font-size:11.5px;color:var(--muted);line-height:1.35}
+
+  /* ---------- visitor feedback card ---------- */
+  .fbwrap{margin-top:38px}
+  .fb{background:#1b1913;color:#e6dccb;border:1px solid rgba(247,240,226,.09);border-radius:20px;padding:22px 22px 19px;box-shadow:0 10px 30px rgba(23,21,15,.16)}
+  .fb-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 26px;align-items:center}
+  .fb-hd h2{font-family:var(--serif);font-size:20px;color:#fbf4e7;letter-spacing:-.01em}
+  .fb-hd p{margin-top:6px;font-size:12.5px;color:#a89e8c;line-height:1.55;max-width:58ch}
+  .fb-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .fb-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(247,240,226,.26);background:rgba(247,240,226,.05);color:#f0e7d7;border-radius:12px;padding:10px 16px;font-family:var(--font);font-size:13.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap}
+  .fb-btn:hover{border-color:rgba(247,240,226,.55);background:rgba(247,240,226,.11)}
+  .fb-btn[aria-pressed="true"]{background:#f3e8d5;border-color:#f3e8d5;color:var(--ink)}
+  .fb-panel{grid-column:1/-1;display:none;border-top:1px dashed rgba(247,240,226,.18);padding-top:15px;margin-top:2px}
+  .fb-panel.on{display:block;animation:fade .24s ease}
+  .fb-lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#8d8474;margin-bottom:7px}
+  .fb-reasons[hidden]{display:none}
+  .fb-reasons{margin-bottom:14px}
+  .fb-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .fb-chip{border:1px solid rgba(247,240,226,.22);background:transparent;color:#d8cfbd;border-radius:999px;padding:8px 13px;font-family:var(--font);font-size:12.5px;font-weight:600;cursor:pointer;min-height:38px}
+  .fb-chip:hover{border-color:rgba(247,240,226,.5);color:#fbf4e7}
+  .fb-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff6ee}
+  .fb textarea{width:100%;display:block;border:1px solid rgba(247,240,226,.2);background:rgba(247,240,226,.05);color:#f4ecdc;border-radius:11px;padding:10px 12px;font-family:var(--font);font-size:13px;line-height:1.5;resize:vertical;min-height:54px}
+  .fb textarea::placeholder{color:#8d8474}
+  .fb textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .fb-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:11px}
+  .fb-save{border:0;background:#f3e8d5;color:var(--ink);border-radius:11px;padding:10px 18px;font-family:var(--font);font-size:13.5px;font-weight:800;cursor:pointer;min-height:44px}
+  .fb-save:hover{background:#fff6e6}
+  .fb-count{font-size:12px;color:#a89e8c}
+  .fb-priv{margin-top:11px;font-size:11.5px;color:#7e7565;line-height:1.55;max-width:74ch}
+  @media (max-width:640px){
+    .fb{padding:18px 16px 16px;border-radius:16px}
+    .fb-in{grid-template-columns:1fr;gap:13px}
+    .fb-btn{flex:1 1 0}
+  }
+
+  /* ---------- footer ---------- */
+  footer{background:#14120d;color:#b5ab9a;margin-top:44px;padding:34px 0 calc(44px + env(safe-area-inset-bottom));font-size:12.5px}
+  footer .fin{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+  footer h4{color:#f0e7d6;font-size:13px;margin-bottom:8px;letter-spacing:.02em}
+  footer p{margin-bottom:9px;line-height:1.6}
+  footer .biz{border-top:1px solid rgba(247,240,226,.14);margin-top:22px;padding-top:14px;font-size:11.5px;color:#8d8474;display:flex;flex-wrap:wrap;gap:6px 16px}
+  footer .lbl{color:#6f6656}
+  .affline{color:#e0b58f}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(20,18,13,.55);backdrop-filter:blur(3px);padding:0}
+  .modal.on{display:flex}
+  .sheet{background:var(--card);width:100%;max-width:620px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:up .26s ease}
+  @keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet-hd{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:16px 20px;display:flex;align-items:flex-start;gap:12px;z-index:2}
+  .sheet-hd h3{font-size:18px;flex:1}
+  .sheet-hd .sub{font-size:12px;color:var(--muted);font-weight:400;margin-top:3px}
+  .x{border:1px solid var(--line);background:#fff;width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:16px;line-height:1;color:#6f665a;flex:none}
+  .x:hover{border-color:var(--ink);color:var(--ink)}
+  .sheet-bd{padding:16px 20px calc(26px + env(safe-area-inset-bottom))}
+  .mi{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid #f1e9da}
+  .mi:last-of-type{border-bottom:0}
+  .mi .nm{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .mi .loc{font-size:12px;color:var(--muted);font-weight:500}
+  .mi .pr{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mi .ds{grid-column:1/-1;font-size:12.5px;color:#54493a;margin-top:2px}
+  .mi .tg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .tag{font-size:10.5px;font-weight:600;border-radius:5px;padding:2px 6px;background:#f2ebdd;color:#6a5f4d}
+  .tag.sp{background:#fde9e2;color:#a5371f}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-top:14px}
+  .menu-foot{margin-top:16px;padding-top:13px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);line-height:1.55}
+  .sheet .cta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn-line{background:#fff;color:var(--ink);border-color:#d9cdb6}
+  .btn-line:hover{background:#fffdf8;border-color:var(--ink)}
+  .fb-sum{font-size:14px;font-weight:700;color:var(--ink2);margin-bottom:14px}
+  .fb-code{width:100%;display:block;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;border:1px solid var(--line);border-radius:10px;background:#fbf7ee;color:#3a352b;padding:10px 12px;resize:vertical;margin-top:2px}
+  .fb-code:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .fb-guide{margin-top:15px;font-size:12px;color:var(--muted);line-height:1.65}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;gap:28px}
+    .how{border-left:0;border-top:1px solid rgba(247,240,226,.16);padding-left:0;padding-top:22px}
+    .b2b{grid-template-columns:1fr}
+    footer .fin{grid-template-columns:1fr;gap:18px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .hero{padding:30px 0 28px}
+    h1{font-size:30px}
+    .hero-sub{margin-top:14px}
+    .cta-row{margin-top:20px}
+    .chips{margin-top:18px;gap:6px}
+    .chip{font-size:11px;padding:5px 10px}
+    .how{padding-top:18px;gap:14px}
+    .how ol{gap:11px}
+    .brand-sub{display:none}
+    .langs button{padding:5px 8px;font-size:11.5px}
+    .topbar-in{gap:8px}
+    .install{padding:6px 10px;font-size:11.5px}
+    .tabsbar{top:64px}
+    .grid,.skgrid,.slotgrid{grid-template-columns:1fr}
+    .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .cat{padding:11px 12px 10px;gap:5px}
+    .cat .ic{width:27px;height:27px;font-size:15px;border-radius:8px}
+    .cat h4{font-size:12.5px}
+    .cat .d,.cat .parts{display:none}
+    .cat .go{font-size:11.5px}
+    .cat .no{top:11px;right:12px;font-size:9px}
+    .panel{padding:30px 0 6px}
+    .hero-sub{font-size:14.5px}
+    .route li{grid-template-columns:44px 1fr}
+    .sheet{border-radius:16px 16px 0 0;max-height:92vh}
+    .emg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .emg a{padding:8px 10px}
+    .emg b{font-size:16px}
+    .emg span{font-size:11px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <span class="mark">길</span>
+      <span class="brand-txt">
+        <span class="brand-name">ONGIL Seoul</span>
+        <span class="brand-sub" data-i18n="brandSub">Digital guide hub · Seoul</span>
+      </span>
+    </a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      <button type="button" data-lang="ko" aria-pressed="false">한국어</button>
+    </div>
+    <button class="install" id="installBtn" type="button" data-i18n="install">Install app</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow" data-i18n="heroEyebrow">Seoul · digital guide hub</span>
+      <h1 id="heroTitle">Seoul, with a local in your pocket.</h1>
+      <p class="hero-sub" data-i18n="heroSub"></p>
+      <div class="cta-row">
+        <button class="btn btn-primary" data-go="hub" type="button"><span data-i18n="ctaRoutes">Browse routes</span> →</button>
+        <button class="btn btn-ghost" data-go="spots" type="button"><span data-i18n="ctaSpots">Local QR spots</span></button>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>✓</b> <span data-i18n="chipFree">Free to use</span></span>
+        <span class="chip"><b>✓</b> <span data-i18n="chipPay">We never take your payment</span></span>
+        <span class="chip"><b>✓</b> <span data-i18n="chipAff">Affiliate links are marked</span></span>
+      </div>
+    </div>
+    <div class="how">
+      <h4 data-i18n="howTitle">How it works</h4>
+      <ol>
+        <li><div><b data-i18n="how1t"></b><span data-i18n="how1d"></span></div></li>
+        <li><div><b data-i18n="how2t"></b><span data-i18n="how2d"></span></div></li>
+        <li><div><b data-i18n="how3t"></b><span data-i18n="how3d"></span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="tabsbar">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="hub"><span class="n">01</span><span data-i18n="navHub">Courses &amp; Booking</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="spots"><span class="n">02</span><span data-i18n="navSpots">Local QR Spots</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="survival"><span class="n">03</span><span data-i18n="navSurvival">Survival Kit</span></button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- ============ HUB ============ -->
+  <section class="panel on" id="panel-hub" role="tabpanel">
+    <div class="sec-head">
+      <h2 data-i18n="hubTitle">Courses &amp; Booking Hub</h2>
+      <p data-i18n="hubSub"></p>
+    </div>
+    <div class="disc">
+      <span class="ic">ⓘ</span>
+      <div data-i18n-html="disc"></div>
+    </div>
+
+    <!-- ---- six relay categories ---- -->
+    <div class="catblock">
+      <div class="hh">
+        <h3 data-i18n="catHead">Six categories, one hub</h3>
+        <span id="catCount"></span>
+      </div>
+      <p class="ss" data-i18n="catSub"></p>
+      <div class="catgrid" id="catGrid"></div>
+    </div>
+
+    <h3 class="minihead" data-i18n="courseHead">Five one-day routes</h3>
+    <div class="grid" id="courseGrid"></div>
+
+    <div class="slots" id="slots-stay">
+      <div class="sh"><h3 data-i18n="stayHead">Stays</h3><span class="tg2" data-i18n="slotTag">partner slots</span></div>
+      <p class="ss" data-i18n="staySub"></p>
+      <div class="slotgrid" id="stayGrid"></div>
+    </div>
+
+    <div class="slots" id="slots-rent">
+      <div class="sh"><h3 data-i18n="rentHead">Rentals · eSIM · Luggage</h3><span class="tg2" data-i18n="slotTag">partner slots</span></div>
+      <p class="ss" data-i18n="rentSub"></p>
+      <div class="slotgrid" id="rentGrid"></div>
+    </div>
+
+    <p class="legal-strip" data-i18n="notAgency"></p>
+  </section>
+
+  <!-- ============ SPOTS ============ -->
+  <section class="panel" id="panel-spots" role="tabpanel">
+    <div class="sec-head">
+      <h2 data-i18n="spotTitle">Local QR Spots</h2>
+      <p data-i18n="spotSub"></p>
+    </div>
+    <div class="grid" id="spotGrid"></div>
+    <p class="legal-strip" data-i18n="menuSampleNote"></p>
+    <div class="b2b">
+      <div>
+        <h3 data-i18n="b2bTitle">Own a shop in Seoul?</h3>
+        <p data-i18n="b2bBody"></p>
+      </div>
+      <button class="btn btn-primary" type="button" id="b2bBtn" data-i18n="b2bCta">How it works</button>
+    </div>
+  </section>
+
+  <!-- ============ SURVIVAL ============ -->
+  <section class="panel" id="panel-survival" role="tabpanel">
+    <div class="sec-head">
+      <h2 data-i18n="survTitle">Survival Kit</h2>
+      <p data-i18n="survSub"></p>
+    </div>
+    <div class="emg">
+      <h3 data-i18n="emgTitle">Emergency &amp; help</h3>
+      <div class="emg-grid" id="emgGrid"></div>
+    </div>
+    <div class="skgrid" id="skGrid"></div>
+  </section>
+</main>
+
+<!-- ============ visitor feedback (anonymous · on-device) ============ -->
+<section class="fbwrap" id="fbwrap" aria-labelledby="fbTitle">
+  <div class="wrap">
+    <div class="fb" id="fb">
+      <div class="fb-in">
+        <div class="fb-hd">
+          <h2 id="fbTitle" data-i18n="fbTitle">Was this page helpful?</h2>
+          <p data-i18n="fbSub"></p>
+        </div>
+        <div class="fb-btns">
+          <button class="fb-btn" type="button" data-fb="helpful" aria-pressed="false">👍 <span data-i18n="fbHelpful">Helpful</span></button>
+          <button class="fb-btn" type="button" data-fb="needsfix" aria-pressed="false">👎 <span data-i18n="fbNeedsFix">Needs a fix</span></button>
+        </div>
+        <div class="fb-panel" id="fbPanel">
+          <div class="fb-reasons" id="fbReasons" hidden>
+            <span class="fb-lbl" data-i18n="fbWhat">What needs fixing?</span>
+            <div class="fb-chips">
+              <button class="fb-chip" type="button" data-reason="translation" aria-pressed="false" data-i18n="fbRTrans">Translation</button>
+              <button class="fb-chip" type="button" data-reason="price" aria-pressed="false" data-i18n="fbRPrice">Price / hours</button>
+              <button class="fb-chip" type="button" data-reason="info" aria-pressed="false" data-i18n="fbRInfo">Wrong info</button>
+              <button class="fb-chip" type="button" data-reason="other" aria-pressed="false" data-i18n="fbROther">Something else</button>
+            </div>
+          </div>
+          <label class="fb-lbl" for="fbText" data-i18n="fbNoteLbl">Anything to add?</label>
+          <textarea id="fbText" rows="2" maxlength="600" data-i18n-ph="fbNotePh" placeholder="e.g. the Japanese menu still shows the old price"></textarea>
+          <div class="fb-actions">
+            <button class="fb-save" id="fbSave" type="button" data-i18n="fbSave">Save my note</button>
+            <span class="fb-count" id="fbMsg" role="status" aria-live="polite"></span>
+          </div>
+          <p class="fb-priv" data-i18n="fbPriv"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fin">
+      <div>
+        <h4>ONGIL Seoul</h4>
+        <p data-i18n="footLegal"></p>
+        <p class="affline" data-i18n="footAff"></p>
+      </div>
+      <div>
+        <h4 data-i18n="footNoteTitle">About this page</h4>
+        <p data-i18n="footProto"></p>
+        <p data-i18n="footLang"></p>
+      </div>
+    </div>
+    <div class="biz">
+      <span><span class="lbl">상호</span> —</span>
+      <span><span class="lbl">대표</span> —</span>
+      <span><span class="lbl">사업자등록번호</span> —</span>
+      <span><span class="lbl">통신판매업</span> —</span>
+      <span><span class="lbl">문의</span> —</span>
+      <span id="stamp" data-i18n="footUpdated"></span>
+    </div>
+  </div>
+</footer>
+
+<!-- modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <div class="sheet-hd">
+      <div style="flex:1">
+        <h3 id="mTitle">—</h3>
+        <div class="sub" id="mSub"></div>
+      </div>
+      <button class="x" id="mClose" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-bd" id="mBody"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   1. UI strings
+   ========================================================= */
+const UI = {
+en:{
+ brandSub:"Digital guide hub · Seoul",
+ heroEyebrow:"Seoul · digital guide hub",
+ heroTitle:"Seoul, with <em>a local</em> in your pocket.",
+ heroSub:"Curated one-day routes, four-language menus at real local shops, and the survival basics — settled before you land. We point you to the right place; the booking and the payment stay with the partner.",
+ ctaRoutes:"Browse routes", ctaSpots:"Local QR spots",
+ chipFree:"Free to use", chipPay:"We never take your payment", chipAff:"Affiliate links are marked",
+ howTitle:"How it works",
+ how1t:"Pick a route", how1d:"One-day plans with times, areas and a budget estimate.",
+ how2t:"Book on the partner", how2d:"Each stop opens the partner's own page — Viator, Klook or the official site.",
+ how3t:"Show up menu-ready", how3d:"Local shops here already run a four-language QR menu.",
+ navHub:"Courses & Booking", navSpots:"Local QR Spots", navSurvival:"Survival Kit",
+ hubTitle:"Courses &amp; Booking Hub",
+ hubSub:"Five routes for a first or a fifth trip. Times are suggestions and prices are estimates — the partner's page is the source of truth for today's price and availability.",
+ disc:"<b>Disclosure.</b> Buttons marked <b>affiliate</b> are partner links. If you book through them we may earn a commission — Viator 8%, Klook 2–6.5%, Agoda up to 7% — at no extra cost to you. We take no bookings, payments or deposits, and we never see your card details.",
+ notAgency:"We are not a travel agency and not licensed tour guides. Booking, payment and cancellation happen on the partner's site under their terms. Route times are suggestions.",
+ lblDuration:"Duration", lblBudget:"Budget", lblBest:"Best for", lblBook:"Book via", aff:"affiliate",
+ spotTitle:"Local QR Spots",
+ spotSub:"Shops we built a four-language menu for. Scan at the table, or open it here before you go. Sample data in this prototype.",
+ demo:"SAMPLE", menuOpen:"Open menu", hrsLbl:"Hours", hoodLbl:"Where",
+ menuSample:"Full sample page",
+ menuSampleNote:"<b>menu-sample/</b> — each card's “Full sample page” button opens a standalone four-language QR menu sample in a new tab: the same page a shop receives. Demo data only.",
+ b2bTitle:"Own a shop in Seoul?",
+ b2bBody:"We build the four-language QR menu page (EN · JP · ZH · KR) with spice levels and allergens, print the table QR, and list your shop on these routes for visitors.",
+ b2bCta:"How it works",
+ survTitle:"Survival Kit",
+ survSub:"Transport, payment, food and emergencies — the four places first-time visitors get stuck.",
+ emgTitle:"Emergency & help",
+ mPartner:"Partner link (demo)",
+ mPartnerBody:"This button is a placeholder in the prototype. Once the affiliate account is approved, the tracked link goes here and the visitor finishes booking and payment on the partner's own site. Until then the button goes nowhere.",
+ mMenuFoot:"Menu is an AI draft checked against the shop's own list. Allergens and ingredients are the shop's responsibility — tell staff about a severe allergy.",
+ mPrice:"Prices in KRW, as posted by the shop.",
+ mSpice:"Spice", mAllergen:"Allergens", mItems:"menu items",
+ mB2bTitle:"Multilingual QR menu — how it works",
+ mB2bBody:"<p><b>1.</b> Send us the menu — a photo, a file, or a link.</p><p><b>2.</b> In 2–4 days you get a QR menu page in English, Japanese, Chinese and Korean, plus a printable table QR.</p><p><b>3.</b> Basic package 39,000 KRW · Standard 79,000 KRW (adds the QR page and print file) · Premium 139,000 KRW (60 items, four languages incl. traditional Chinese, one year of hosting, one price update).</p><p>Allergens and origin are confirmed by the shop — we do not guess food safety information.</p>",
+ ok:"Got it",
+ footLegal:"ONGIL Seoul is an information and referral service. We are not a registered travel agency and do not sell, book or take payment for tours, stays or transport, and we do not provide licensed tour guiding. All bookings are completed on partner websites under their terms.",
+ footAff:"Affiliate disclosure: we may earn a commission from partner links, at no extra cost to you.",
+ footNoteTitle:"About this page",
+ footProto:"Prototype. Shops and routes on this page are sample data; partner buttons are placeholders until affiliate accounts are approved.",
+ footLang:"Translations are AI drafts — native review before launch.",
+ footUpdated:"Last reviewed · Dec 2026",
+ install:"Install app",
+ fbTitle:"Was this page helpful?",
+ fbSub:"One tap, anonymous. No name, no email, no account — nothing is sent to a server.",
+ fbHelpful:"Helpful", fbNeedsFix:"Needs a fix",
+ fbWhat:"What needs fixing? (one tap)",
+ fbRTrans:"Translation", fbRPrice:"Price / hours", fbRInfo:"Wrong info", fbROther:"Something else",
+ fbNoteLbl:"Anything to add? Optional — a sentence is enough.",
+ fbNotePh:"e.g. the Japanese menu still shows the old price",
+ fbSave:"Save my note", fbSend:"Save + copy the line",
+ fbSaved:"Saved on this device · {n} note(s)",
+ fbThanks:"Thanks — noted.",
+ fbPriv:"We collect nothing: no name, no email, no phone, no account. This page only keeps your own taps in your browser.",
+ fbSendTitle:"Send your note",
+ fbSendSub:"Nothing has been sent yet.",
+ fbRecLbl:"Record line — copy this",
+ fbGuide:"This page has no server and keeps nothing about you, so your note only reaches us if you send it. Copy the line and email it to us — our address is in the footer. At a shop? Show this line to the staff.",
+ fbCopy:"Copy", fbCopied:"Copied ✓", fbManual:"Select the text and copy it",
+ catHead:"Six categories, one hub",
+ catCount:"6 categories · {n} partner slots",
+ catSub:"Every door a visitor needs — where to sleep, how to get online and store the bags, where to eat, what to book, where to shop, and what to do when something goes wrong. Affiliate slots are marked, and each one still finishes on the partner's own page.",
+ courseHead:"Five one-day routes",
+ stayHead:"Stays",
+ rentHead:"Rentals · eSIM · Luggage",
+ slotTag:"partner slots",
+ staySub:"Four areas we send first-time visitors to. Nightly rates are estimates for a double room in winter; the partner page is the source of truth for today's price and availability.",
+ rentSub:"What a visitor needs in the first two hours — data before landing, a bag drop while walking, and a ride from the airport. Prices are estimates; pickup points and opening hours are on the partner page.",
+ lblArea:"Area", lblNight:"Per night · est.", lblEst:"Price · est.", lblUnit:"Basis", lblGet:"Pickup / how",
+ sampleOnly:"The standalone sample page belongs to the web version. Here is the full menu instead.",
+ emg:[{n:"112",t:"Police"},{n:"119",t:"Fire · ambulance"},{n:"1330",t:"Korea Travel Hotline 24h"},{n:"1345",t:"Immigration &amp; stay"},{n:"120",t:"Seoul city help"},{n:"1339",t:"Health information"}],
+ tags:{spice:"Spicy",pork:"Pork",beef:"Beef",egg:"Egg",milk:"Milk",gluten:"Gluten",shellfish:"Shellfish",nuts:"Nuts",soy:"Soy",vegan:"Vegan"}
+},
+ja:{
+ brandSub:"ソウル デジタルガイド",
+ heroEyebrow:"ソウル · デジタルガイド",
+ heroTitle:"ソウルを、<em>ポケットの案内人</em>と。",
+ heroSub:"一日コース、4言語メニューの地元のお店、そして旅の基本情報。着く前に全部そろいます。行き先をご案内するだけで、予約と支払いは提携先のサイトで行います。",
+ ctaRoutes:"コースを見る", ctaSpots:"QRメニューの店",
+ chipFree:"無料で使えます", chipPay:"お支払いを受け取ることはありません", chipAff:"アフィリエイトリンクは明記",
+ howTitle:"使い方",
+ how1t:"コースを選ぶ", how1d:"時間・エリア・予算の目安つきの一日プラン。",
+ how2t:"提携先で予約", how2d:"各スポットから Viator・Klook・公式サイトのページが開きます。",
+ how3t:"メニューを開いて入店", how3d:"掲載店は4言語のQRメニューを用意しています。",
+ navHub:"コース・予約", navSpots:"QRメニューの店", navSurvival:"旅の基本",
+ hubTitle:"コース＆予約ハブ",
+ hubSub:"初めての方にも、何度目かの方にも。5つのコース。時間は目安、料金は概算です。最新の料金と空き状況は提携先のページでご確認ください。",
+ disc:"<b>開示.</b> <b>affiliate</b> と表示されたボタンは提携リンクです。そこから予約が成立すると手数料を受け取ることがあります（Viator 8%、Klook 2〜6.5%、Agoda 最大7%）。お客様の負担は増えません。当サイトは予約・決済・入金を行わず、カード情報も受け取りません。",
+ notAgency:"当サイトは旅行業者ではなく、有資格のガイドでもありません。予約・決済・キャンセルは提携先サイトの規約に従って行われます。コースの時間は目安です。",
+ chipFree2:"",
+ lblDuration:"所要時間", lblBudget:"予算", lblBest:"おすすめ", lblBook:"予約はこちら", aff:"affiliate",
+ spotTitle:"QRメニューの店",
+ spotSub:"4言語メニューを制作したお店です。席で読み取るか、行く前にここで確認できます（この試作版はサンプルです）。",
+ demo:"サンプル", menuOpen:"メニューを見る", hrsLbl:"営業時間", hoodLbl:"場所",
+ menuSample:"サンプルページ全体",
+ menuSampleNote:"<b>menu-sample/</b> — 各カードの「サンプルページ全体」ボタンで、4言語QRメニューの独立サンプル（店舗が受け取るページと同じ構成）が新しいタブで開きます。内容はデモデータです。",
+ b2bTitle:"ソウルのお店の方へ",
+ b2bBody:"4言語（英・日・中・韓）QRメニューページを制作し、テーブル用QRもプリント。さらにこのコースに店舗を掲載します。",
+ b2bCta:"詳しく見る",
+ survTitle:"旅の基本キット",
+ survSub:"交通・支払い・食事と予約・緊急時 — 初めての方がつまずく4か所。",
+ emgTitle:"緊急連絡先",
+ mPartner:"提携リンク（試作）",
+ mPartnerBody:"試作版ではこのボタンはダミーです。提携が承認されるとここに計測用リンクが入り、予約と支払いは提携先サイトで完了します。",
+ mMenuFoot:"メニューは店舗の原案と照合したAIの下書きです。アレルギー・原材料は店舗の責任で管理されています。重度のアレルギーがある場合は店員にご確認ください。",
+ mPrice:"価格は店頭表示のウォン（税込）。",
+ mSpice:"辛さ", mAllergen:"アレルギー", mItems:"品目",
+ mB2bTitle:"多言語QRメニュー制作の流れ",
+ mB2bBody:"<p><b>1.</b> メニューをお送りください（写真・ファイル・リンク）。</p><p><b>2.</b> 2〜4日で英・日・中・韓のQRメニューページと印刷用QRをお渡しします。</p><p><b>3.</b> 基本 39,000ウォン／標準 79,000ウォン（QRページ＋印刷データ）／プレミアム 139,000ウォン（60品目・繁体字含む4言語・1年ホスティング・価格変更1回）。</p><p>アレルギーと原産地は店舗に確認のうえ確定します。推測では書きません。</p>",
+ ok:"閉じる",
+ footLegal:"本サイトは情報提供・紹介サービスです。登録旅行業者ではなく、ツアー・宿泊・交通の販売、予約、代金の受領を行わず、有資格ガイドの案内も提供しません。予約はすべて提携先サイトの規約に従って完了します。",
+ footAff:"アフィリエイト開示：提携リンクから手数料を受け取る場合があります（お客様の負担は増えません）。",
+ footNoteTitle:"このページについて",
+ footProto:"試作版です。掲載店舗とコースはサンプルデータで、提携ボタンは提携承認までのダミーです。",
+ footLang:"翻訳はAIの下書きです。公開前にネイティブチェックが必要です。",
+ footUpdated:"最終確認 · 2026年12月",
+ install:"アプリを入れる",
+ fbTitle:"このページは役に立ちましたか？",
+ fbSub:"ワンタップ、匿名。名前・メール・アカウントは不要で、サーバーには何も送信されません。",
+ fbHelpful:"役に立った", fbNeedsFix:"直してほしい",
+ fbWhat:"どこを直せばよいですか？（ワンタップ）",
+ fbRTrans:"翻訳", fbRPrice:"料金・営業時間", fbRInfo:"情報の誤り", fbROther:"その他",
+ fbNoteLbl:"補足があれば（任意・一行で十分です）",
+ fbNotePh:"例：日本語メニューが古い料金のままです",
+ fbSave:"メモを保存", fbSend:"保存して行をコピー",
+ fbSaved:"この端末に保存しました · {n}件",
+ fbThanks:"ありがとうございます。記録しました。",
+ fbPriv:"個人情報は集めません（氏名・メール・電話・アカウント不要）。このページはご自身のタップをブラウザに保存するだけです。",
+ fbSendTitle:"メモを送る",
+ fbSendSub:"まだ送信されていません。",
+ fbRecLbl:"記録用の行 — これをコピー",
+ fbGuide:"このページにはサーバーがなく、個人情報も保存しません。ご自身で送っていただいた場合だけ私たちに届きます。下の行をコピーしてメールでお送りください（アドレスはフッターに記載）。店内ではスタッフにこの行をお見せください。",
+ fbCopy:"コピー", fbCopied:"コピーしました ✓", fbManual:"テキストを選択してコピーしてください",
+ catHead:"6つの部門、ひとつの窓口",
+ catCount:"6部門 · 提携枠 {n}件",
+ catSub:"旅行者に必要な入口をすべて：泊まる場所、通信と手荷物、食事、予約、買い物、そしてトラブルのとき。提携枠は明記し、予約と決済は提携先のページで完了します。",
+ courseHead:"5つの一日コース",
+ stayHead:"宿泊",
+ rentHead:"レンタル・eSIM・手荷物",
+ slotTag:"提携枠",
+ staySub:"初訪の方におすすめする4エリア。料金は冬のツインルームの概算です。最新の料金と空き状況は提携先ページでご確認ください。",
+ rentSub:"到着後2時間で必要になるもの — 着陸前のデータ通信、散策中の手荷物預かり、空港からの移動。料金は概算で、受取場所と営業時間は提携先ページにあります。",
+ lblArea:"エリア", lblNight:"1泊・概算", lblEst:"料金・概算", lblUnit:"単位", lblGet:"受取・方法",
+ sampleOnly:"独立サンプルページはWeb版に含まれます。こちらでは全メニューを表示しています。",
+ emg:[{n:"112",t:"警察"},{n:"119",t:"消防・救急"},{n:"1330",t:"韓国観光公社 24時間"},{n:"1345",t:"出入国・滞在"},{n:"120",t:"ソウル市 相談"},{n:"1339",t:"保健・医療情報"}],
+ tags:{spice:"辛い",pork:"豚肉",beef:"牛肉",egg:"卵",milk:"乳",gluten:"小麦",shellfish:"甲殻類",nuts:"ナッツ",soy:"大豆",vegan:"ヴィーガン"}
+},
+zh:{
+ brandSub:"首尔数字导览",
+ heroEyebrow:"首尔 · 数字导览",
+ heroTitle:"把首尔<em>装进口袋</em>，像本地人一样走。",
+ heroSub:"精选一日路线、真实小店的四语菜单，以及落地前就该知道的基本信息。我们只负责指路，预订与付款都在合作方网站完成。",
+ ctaRoutes:"浏览路线", ctaSpots:"四语菜单店铺",
+ chipFree:"免费使用", chipPay:"我们从不收取付款", chipAff:"联盟链接已标注",
+ howTitle:"使用方法",
+ how1t:"选一条路线", how1d:"含时间、区域与预算参考的一日计划。",
+ how2t:"在合作方预订", how2d:"每个地点都会打开合作方页面 — Viator、Klook 或官方网站。",
+ how3t:"到店直接看菜单", how3d:"这里的小店已备好四语二维码菜单。",
+ navHub:"路线・预订", navSpots:"扫码菜单店铺", navSurvival:"旅行必备",
+ hubTitle:"路线与预订中心",
+ hubSub:"五条路线，第一次来或第几次来都能用。时间为建议，价格为估算 — 当天价格与空位请以合作方页面为准。",
+ disc:"<b>说明.</b> 标有 <b>affiliate</b> 的按钮是联盟链接。通过它们完成预订，我们可能获得佣金（Viator 8%、Klook 2–6.5%、Agoda 最高 7%），您不会多付任何费用。我们不接受预订、不收款、不接触您的银行卡信息。",
+ notAgency:"我们不是旅行社，也不是持证导游。预订、付款与取消均按合作方网站的条款完成。路线时间为建议。",
+ lblDuration:"时长", lblBudget:"预算", lblBest:"适合", lblBook:"预订渠道", aff:"affiliate",
+ spotTitle:"扫码菜单店铺",
+ spotSub:"我们为这些店铺制作了四语菜单。到店扫码，或出发前在这里查看（本原型为示例数据）。",
+ demo:"示例", menuOpen:"查看菜单", hrsLbl:"营业时间", hoodLbl:"位置",
+ menuSample:"完整示例页",
+ menuSampleNote:"<b>menu-sample/</b> — 每张卡片的「完整示例页」按钮会在新标签页打开独立的中英日韩四语二维码菜单示例，与店铺实际收到的页面结构相同。仅为演示数据。",
+ b2bTitle:"在首尔开店？",
+ b2bBody:"我们制作四语（英・日・中・韩）二维码菜单页，附打印版桌贴二维码，并把您的店列入这些路线。",
+ b2bCta:"了解方式",
+ survTitle:"旅行必备",
+ survSub:"交通、支付、餐饮与预订、紧急情况 — 初次来访最容易卡住的四个地方。",
+ emgTitle:"紧急与求助",
+ mPartner:"合作方链接（示例）",
+ mPartnerBody:"此按钮在原型的占位。联盟账号通过后，这里会换成带追踪的链接，访客在合作方网站完成预订与付款。",
+ mMenuFoot:"菜单为依据店家清单核对的 AI 初稿。过敏原与食材由店家负责 — 若严重过敏请务必询问店员。",
+ mPrice:"价格为韩元，按店家标示（含税）。",
+ mSpice:"辣度", mAllergen:"过敏原", mItems:"道菜",
+ mB2bTitle:"多语二维码菜单的制作流程",
+ mB2bBody:"<p><b>1.</b> 把菜单发给我们（照片、文件或链接）。</p><p><b>2.</b> 2–4 天内交付英・日・中・韩四语二维码菜单页与打印用二维码。</p><p><b>3.</b> 基础 39,000 韩元 / 标准 79,000 韩元（加二维码页与印刷文件）/ 高级 139,000 韩元（60 道菜、含繁体中文的四语、一年托管、一次改价）。</p><p>过敏原与原产地由店家确认，我们不臆测食品安全信息。</p>",
+ ok:"知道了",
+ footLegal:"本网站为信息与推荐服务。我们不是注册旅行社，不销售、不预订、不代收旅游、住宿或交通费用，也不提供持证导游讲解。所有预订均在合作方网站按其条款完成。",
+ footAff:"联盟披露：我们可能从合作链接获得佣金，您不会因此多付费用。",
+ footNoteTitle:"关于本页",
+ footProto:"原型版。本页店铺与路线为示例数据，合作按钮在联盟账号通过前为占位。",
+ footLang:"翻译为 AI 初稿，上线前需母语审校。",
+ footUpdated:"最后核对 · 2026年12月",
+ install:"安装应用",
+ fbTitle:"这一页对您有帮助吗？",
+ fbSub:"一键操作，匿名。不需要姓名、邮箱或账号，也不会向服务器发送任何内容。",
+ fbHelpful:"有帮助", fbNeedsFix:"需要修正",
+ fbWhat:"哪里需要修正？（一键选择）",
+ fbRTrans:"翻译", fbRPrice:"价格 / 营业时间", fbRInfo:"信息有误", fbROther:"其他",
+ fbNoteLbl:"补充说明（可选，一句话即可）",
+ fbNotePh:"例：日语菜单还标着旧价格",
+ fbSave:"保存备注", fbSend:"保存并复制记录行",
+ fbSaved:"已保存到本机 · {n} 条",
+ fbThanks:"谢谢，已记录。",
+ fbPriv:"我们不收集任何个人信息：不需要姓名、邮箱、电话或账号。本页只把您的点击保存在浏览器中。",
+ fbSendTitle:"发送备注",
+ fbSendSub:"尚未发送。",
+ fbRecLbl:"记录行 — 复制这一行",
+ fbGuide:"本页没有服务器，也不保存关于您的信息，所以只有您主动发送，我们才能收到。请复制下面这一行，用邮件发给我们（地址见页脚）。在店里的话，可以把这一行给店员看。",
+ fbCopy:"复制", fbCopied:"已复制 ✓", fbManual:"请选择文字后复制",
+ catHead:"六大板块，一个入口",
+ catCount:"6 大板块 · {n} 个合作位",
+ catSub:"旅行者需要的每个入口：住哪里、如何上网与寄存行李、吃什么、订什么、买什么，以及出问题怎么办。合作位均已标注，预订与付款仍在合作方页面完成。",
+ courseHead:"五条一日路线",
+ stayHead:"住宿",
+ rentHead:"租赁 · eSIM · 行李",
+ slotTag:"合作位",
+ staySub:"我们推荐初次来访者入住的四个区域。房价为冬季双人房的估算值，当天价格与空房请以合作方页面为准。",
+ rentSub:"落地两小时内会用到的东西 — 起飞前装好的流量、逛街时的行李寄存、机场到市区的接送。价格为估算，取件点与营业时间见合作方页面。",
+ lblArea:"区域", lblNight:"每晚 · 估算", lblEst:"价格 · 估算", lblUnit:"计价", lblGet:"取件 / 方式",
+ sampleOnly:"独立示例页属于网页版。这里显示完整菜单。",
+ emg:[{n:"112",t:"报警"},{n:"119",t:"消防·急救"},{n:"1330",t:"旅游热线 24小时"},{n:"1345",t:"出入境·居留"},{n:"120",t:"首尔市咨询"},{n:"1339",t:"健康医疗信息"}],
+ tags:{spice:"辣",pork:"猪肉",beef:"牛肉",egg:"鸡蛋",milk:"牛奶",gluten:"小麦",shellfish:"贝类",nuts:"坚果",soy:"大豆",vegan:"纯素"}
+},
+ko:{
+ brandSub:"서울 디지털 가이드",
+ heroEyebrow:"서울 · 디지털 가이드",
+ heroTitle:"서울을, <em>주머니 속 현지인</em>과 함께.",
+ heroSub:"하루 코스, 4개 언어 메뉴를 갖춘 동네 가게, 그리고 여행 기본 정보까지 — 출발 전에 다 챙기세요. 길만 알려 드립니다. 예약과 결제는 제휴사 사이트에서 이뤄집니다.",
+ ctaRoutes:"코스 보기", ctaSpots:"QR 메뉴 매장",
+ chipFree:"무료 이용", chipPay:"결제를 받지 않습니다", chipAff:"제휴 링크 표시",
+ howTitle:"이용 방법",
+ how1t:"코스를 고르고", how1d:"시간·권역·예상 예산이 붙은 하루 계획.",
+ how2t:"제휴사에서 예약", how2d:"스팟마다 Viator·Klook·공식 사이트 페이지가 열립니다.",
+ how3t:"메뉴는 미리 확인", how3d:"이곳 매장은 4개 언어 QR 메뉴를 이미 갖추고 있습니다.",
+ navHub:"코스·예약", navSpots:"QR 메뉴 매장", navSurvival:"여행 필수정보",
+ hubTitle:"코스 &amp; 예약 허브",
+ hubSub:"처음 오신 분도, 여러 번 오신 분도. 코스 5종. 시간은 권장 사항, 가격은 예상치입니다 — 오늘의 가격과 예약 가능 여부는 제휴사 페이지가 기준입니다.",
+ disc:"<b>고지.</b> <b>affiliate</b> 표시가 붙은 버튼은 제휴 링크입니다. 이를 통해 예약이 이뤄지면 저희가 수수료를 받을 수 있습니다(Viator 8%, Klook 2~6.5%, Agoda 최대 7%). 이용객이 더 내는 금액은 없습니다. 저희는 예약·결제·입금을 받지 않고 카드 정보도 보지 않습니다.",
+ notAgency:"저희는 여행업 등록 사업자도, 관광통역안내사도 아닙니다. 예약·결제·취소는 제휴사 사이트에서 그 약관에 따라 이뤄집니다. 코스의 시간은 권장 사항입니다.",
+ lblDuration:"소요", lblBudget:"예산", lblBest:"추천", lblBook:"예약 채널", aff:"제휴",
+ spotTitle:"QR 메뉴 매장",
+ spotSub:"4개 언어 메뉴를 만들어 드린 동네 가게입니다. 매장에서 스캔하거나, 가기 전에 여기서 확인하세요. (이 시제품은 샘플 데이터입니다)",
+ demo:"샘플", menuOpen:"메뉴 보기", hrsLbl:"영업시간", hoodLbl:"위치",
+ menuSample:"전체 샘플 페이지",
+ menuSampleNote:"<b>menu-sample/</b> — 카드의 「전체 샘플 페이지」 버튼을 누르면 4개 언어 QR 메뉴 독립 샘플이 새 탭으로 열립니다(매장이 실제로 받는 페이지와 같은 구성). 데모 데이터입니다.",
+ b2bTitle:"서울에서 가게를 하시나요?",
+ b2bBody:"4개 언어(영·일·중·한) QR 메뉴 페이지를 만들고 테이블용 QR을 인쇄해 드립니다. 코스에도 매장을 올려 드립니다.",
+ b2bCta:"자세히 보기",
+ survTitle:"여행 필수정보",
+ survSub:"교통·결제·음식과 예약·비상 상황 — 처음 온 분이 가장 자주 막히는 네 곳.",
+ emgTitle:"긴급 연락처",
+ mPartner:"제휴 링크 (시연)",
+ mPartnerBody:"시제품에서는 이 버튼이 자리만 잡아 둔 상태입니다. 제휴 승인 후 추적 링크가 들어가고, 예약과 결제는 제휴사 사이트에서 끝납니다.",
+ mMenuFoot:"메뉴는 매장이 준 목록과 대조한 AI 초안입니다. 알레르기·원재료 확인은 매장 책임입니다. 심한 알레르기가 있으면 직원에게 꼭 확인하세요.",
+ mPrice:"가격은 매장 표시 기준 원화(부가세 포함).",
+ mSpice:"맵기", mAllergen:"알레르기", mItems:"개 품목",
+ mB2bTitle:"다국어 QR 메뉴 제작 과정",
+ mB2bBody:"<p><b>1.</b> 메뉴를 보내 주세요 (사진·파일·링크).</p><p><b>2.</b> 2~4일 안에 영·일·중·한 QR 메뉴 페이지와 인쇄용 테이블 QR을 드립니다.</p><p><b>3.</b> 기본 39,000원 / 표준 79,000원(QR 페이지+인쇄 파일) / 프리미엄 139,000원(60개 품목·번체 포함 4개 언어·1년 호스팅·가격 변경 1회).</p><p>알레르기와 원산지는 매장 확인 후 확정합니다. 추측으로 채우지 않습니다.</p>",
+ ok:"확인",
+ footLegal:"온길 서울은 정보·소개 서비스입니다. 여행업 등록 사업자가 아니며 투어·숙박·교통의 판매·예약·대금 수령을 하지 않고, 관광통역안내도 제공하지 않습니다. 모든 예약은 제휴사 사이트에서 그 약관에 따라 완료됩니다.",
+ footAff:"제휴 고지: 제휴 링크를 통해 수수료를 받을 수 있으며, 이용객이 더 내는 금액은 없습니다.",
+ footNoteTitle:"이 페이지에 대해",
+ footProto:"시제품입니다. 이 페이지의 매장과 코스는 샘플 데이터이고, 제휴 버튼은 승인 전까지 자리만 잡아 둔 것입니다.",
+ footLang:"번역은 AI 초안이며, 공개 전 원어민 감수가 필요합니다.",
+ footUpdated:"최종 확인 · 2026년 12월",
+ install:"앱 설치",
+ fbTitle:"이 페이지가 도움이 되었나요?",
+ fbSub:"한 번 누르면 끝, 익명입니다. 이름·메일·계정 없이 — 서버로 아무것도 보내지 않습니다.",
+ fbHelpful:"도움됐어요", fbNeedsFix:"고칠 게 있어요",
+ fbWhat:"어디를 고칠까요? (한 번 선택)",
+ fbRTrans:"번역", fbRPrice:"가격·영업시간", fbRInfo:"정보 오류", fbROther:"기타",
+ fbNoteLbl:"덧붙일 말이 있으면 (선택, 한 줄이면 충분합니다)",
+ fbNotePh:"예: 일어 메뉴에 옛 가격이 그대로 있습니다",
+ fbSave:"메모 저장", fbSend:"저장하고 기록 줄 복사",
+ fbSaved:"이 기기에 저장됨 · {n}건",
+ fbThanks:"고맙습니다. 기록했습니다.",
+ fbPriv:"개인정보를 수집하지 않습니다 — 이름·메일·전화·계정 없음. 이 페이지만 이용자의 탭을 브라우저에 저장합니다.",
+ fbSendTitle:"메모 보내기",
+ fbSendSub:"아직 전송되지 않았습니다.",
+ fbRecLbl:"기록용 한 줄 — 이 줄을 복사하세요",
+ fbGuide:"이 페이지는 서버가 없고 개인정보를 저장하지 않아, 보내 주실 때만 저희에게 도착합니다. 아래 줄을 복사해 메일로 보내 주세요(주소는 푸터). 매장에서는 직원에게 이 줄을 보여 주세요.",
+ fbCopy:"복사", fbCopied:"복사됨 ✓", fbManual:"텍스트를 선택해 복사해 주세요",
+ catHead:"6개 카테고리, 한 곳에서",
+ catCount:"6개 카테고리 · 제휴 슬롯 {n}개",
+ catSub:"여행자에게 필요한 입구를 모두 모았습니다 — 어디서 잘지, 어떻게 연결하고 짐을 맡길지, 어디서 먹고 무엇을 예약하고 어디서 살지, 그리고 문제가 생겼을 때. 제휴 슬롯은 표시해 두었고, 예약과 결제는 제휴사 페이지에서 끝납니다.",
+ courseHead:"하루 코스 5종",
+ stayHead:"숙박",
+ rentHead:"렌탈 · eSIM · 짐 보관",
+ slotTag:"제휴 슬롯",
+ staySub:"첫 방문객에게 보내는 권역 4곳. 1박 요금은 겨울 더블룸 기준 예상치이며, 오늘의 가격과 예약 가능 여부는 제휴사 페이지가 기준입니다.",
+ rentSub:"도착 후 두 시간 안에 필요한 것 — 비행 전에 깔아 두는 데이터, 걷는 동안 맡기는 짐, 공항에서 시내까지 이동. 가격은 예상치이고 수령 장소와 운영 시간은 제휴사 페이지에 있습니다.",
+ lblArea:"권역", lblNight:"1박 · 예상", lblEst:"가격 · 예상", lblUnit:"기준", lblGet:"수령·방법",
+ sampleOnly:"독립 샘플 페이지는 웹 버전에 있습니다. 여기서는 전체 메뉴를 보여 드립니다.",
+ emg:[{n:"112",t:"경찰"},{n:"119",t:"소방·구급"},{n:"1330",t:"관광통역안내 24시간"},{n:"1345",t:"출입국·체류"},{n:"120",t:"서울시 다산콜"},{n:"1339",t:"보건·의료 상담"}],
+ tags:{spice:"매움",pork:"돼지고기",beef:"소고기",egg:"계란",milk:"우유",gluten:"밀",shellfish:"갑각류",nuts:"견과류",soy:"대두",vegan:"비건"}
+}
+};
+
+/* =========================================================
+   2. Content data
+   ========================================================= */
+const COURSES = [
+{
+ id:"beauty", emoji:"💄", g:"linear-gradient(135deg,#b0563f,#e0a58b)",
+ tag:{en:"Wellness · Shopping",ja:"ウェルネス・買い物",zh:"护理・购物",ko:"웰니스·쇼핑"},
+ title:{en:"K-Beauty Day",ja:"K-ビューティーの一日",zh:"K-美妆一日",ko:"K-뷰티 하루"},
+ area:{en:"Myeongdong → Seongsu",ja:"明洞 → 聖水",zh:"明洞 → 圣水",ko:"명동 → 성수"},
+ dur:{en:"Full day · 9–10 h",ja:"終日 9〜10時間",zh:"全天 9–10 小时",ko:"종일 9~10시간"},
+ budget:{en:"KRW 90,000–160,000 pp (est.)",ja:"1人 9〜16万ウォン（概算）",zh:"每人 9–16 万韩元（估算）",ko:"1인 9~16만 원(예상)"},
+ best:{en:"First-timers, skincare people",ja:"初訪・スキンケア好き",zh:"初次来访・护肤爱好者",ko:"첫 방문·스킨케어 관심"},
+ stops:[
+  {t:"10:00", d:{en:"Olive Young flagship, Myeongdong — buy only what you'll use",ja:"明洞のオリーブヤング旗艦店 — 使うものだけ買う",zh:"明洞 Olive Young 旗舰店 — 只买用得上的",ko:"명동 올리브영 flagship — 쓸 것만 사기"}},
+  {t:"12:30", d:{en:"Lunch: samgyetang (ginseng chicken soup) in a side alley",ja:"昼食：路地の参鶏湯",zh:"午餐：小巷里的参鸡汤",ko:"점심: 골목 삼계탕"}},
+  {t:"14:00", d:{en:"90-minute makeup class in Seongsu — English/Japanese sessions on the partner page",ja:"聖水で90分メイク教室 — 英語・日本語回は提携ページで",zh:"圣水 90 分钟化妆课 — 英/日场次见合作页面",ko:"성수 90분 메이크업 클래스 — 영·일 진행은 제휴 페이지에서"}},
+  {t:"18:30", d:{en:"Dinner in Seongsu, then a café photo stop by the brick alleys",ja:"聖水で夕食、レンガ路地のカフェで写真",zh:"圣水晚餐，砖巷咖啡店拍照",ko:"성수 저녁 + 벽돌 골목 카페"}}
+ ],
+ partners:[{k:"klook",n:"Klook",p:{en:"Beauty class",ja:"メイク教室",zh:"化妆课程",ko:"메이크업 클래스"}},{k:"oliveyoung",n:"Olive Young Global",p:{en:"Shopping",ja:"買い物",zh:"购物",ko:"쇼핑"}},{k:"viator",n:"Viator",p:{en:"Private beauty tour",ja:"美容ツアー",zh:"美容私享游",ko:"뷰티 투어"}}]
+},
+{
+ id:"local", emoji:"☕", g:"linear-gradient(135deg,#2f5d4f,#7fa89a)",
+ tag:{en:"Local · Food",ja:"ローカル・グルメ",zh:"本地・美食",ko:"로컬·미식"},
+ title:{en:"Seongsu &amp; Hongdae Local",ja:"聖水と弘大のローカル",zh:"圣水与弘大本地线",ko:"성수 & 홍대 로컬"},
+ area:{en:"Seongsu → Hongdae",ja:"聖水 → 弘大",zh:"圣水 → 弘大",ko:"성수 → 홍대"},
+ dur:{en:"Afternoon to night · 7–8 h",ja:"午後〜夜 7〜8時間",zh:"午后至夜晚 7–8 小时",ko:"오후~밤 7~8시간"},
+ budget:{en:"KRW 50,000–90,000 pp (est.)",ja:"1人 5〜9万ウォン（概算）",zh:"每人 5–9 万韩元（估算）",ko:"1인 5~9만 원(예상)"},
+ best:{en:"Repeat visitors, café hunters",ja:"再訪・カフェ好き",zh:"回头客・咖啡爱好者",ko:"재방문·카페 탐방"},
+ stops:[
+  {t:"13:00", d:{en:"Seongsu: shoe-street cafés and indie brand pop-ups",ja:"聖水：靴工場通りのカフェとインディーブランド",zh:"圣水：鞋厂街咖啡与独立品牌快闪",ko:"성수: 수제화거리 카페와 인디 브랜드"}},
+  {t:"15:30", d:{en:"Winter street sweets — bungeoppang, hotteok",ja:"冬の屋台菓子 — プンオパン、ホットク",zh:"冬季街头甜点 — 鲫鱼饼、糖饼",ko:"겨울 길거리 간식 — 붕어빵, 호떡"}},
+  {t:"18:00", d:{en:"Hongdae: busking street, vintage shops, print cafés",ja:"弘大：バスキング通り、古着、プリントカフェ",zh:"弘大：街头表演、古着店、打印咖啡",ko:"홍대: 버스킹 거리, 빈티지숍, 포토카페"}},
+  {t:"20:00", d:{en:"Market snack alley: tteokbokki, fried chicken, one bottle of soju",ja:"市場のつまみ横丁：トッポッキ、フライドチキン、焼酎",zh:"市场小吃巷：辣炒年糕、炸鸡、一瓶烧酒",ko:"시장 안주골목: 떡볶이·치킨·소주 한 병"}}
+ ],
+ partners:[{k:"viator",n:"Viator",p:{en:"Market food walk",ja:"市場フードツアー",zh:"市场美食漫步",ko:"시장 먹거리 투어"}},{k:"klook",n:"Klook",p:{en:"Cooking class",ja:"料理教室",zh:"料理课程",ko:"쿠킹 클래스"}}]
+},
+{
+ id:"ski", emoji:"🎿", g:"linear-gradient(135deg,#274a63,#8ab3cf)",
+ tag:{en:"Winter only · Dec–Feb",ja:"冬季限定 12〜2月",zh:"冬季限定 12–2月",ko:"겨울 한정 12~2월"},
+ title:{en:"Winter Ski &amp; Spa",ja:"冬のスキー＆温泉",zh:"冬季滑雪与温泉",ko:"겨울 스키 & 온천"},
+ area:{en:"Vivaldi Park / Alpensia, Gangwon",ja:"ビバルディパーク／アルペンシア（江原）",zh:"维瓦尔第公园／阿尔卑西亚（江原）",ko:"비발디파크 / 알펜시아 (강원)"},
+ dur:{en:"12 h day trip or 1 night",ja:"日帰り12時間 or 1泊",zh:"12 小时一日游或住一晚",ko:"당일 12시간 또는 1박"},
+ budget:{en:"KRW 120,000–250,000 pp (est., incl. shuttle)",ja:"1人 12〜25万ウォン（概算・送迎込）",zh:"每人 12–25 万韩元（含接送，估算）",ko:"1인 12~25만 원(예상, 셔틀 포함)"},
+ best:{en:"Ski beginners, families",ja:"スキー初心者・家族",zh:"滑雪新手・家庭",ko:"스키 초보·가족"},
+ stops:[
+  {t:"07:00", d:{en:"Shuttle leaves Seoul — Myeongdong / Dongdaemun pickup",ja:"ソウル発シャトル — 明洞・東大門乗車",zh:"首尔发车 — 明洞/东大门上车",ko:"서울 출발 셔틀 — 명동·동대문 탑승"}},
+  {t:"09:30", d:{en:"Gear rental + 2-hour beginner lesson",ja:"レンタルと初級レッスン2時間",zh:"租装备 + 2 小时新手课",ko:"장비 대여 + 초보 레슨 2시간"}},
+  {t:"15:00", d:{en:"Free ski / snowboard time",ja:"フリータイム（スキー・スノボ）",zh:"自由滑行时间",ko:"자유 슬로프 시간"}},
+  {t:"18:00", d:{en:"Finish in a hot spring or jjimjilbang",ja:"温泉かチムジルバンで締め",zh:"温泉或汗蒸幕收尾",ko:"온천이나 찜질방으로 마무리"}}
+ ],
+ partners:[{k:"klook",n:"Klook",p:{en:"Ski package + shuttle",ja:"スキーパック＋送迎",zh:"滑雪套餐+接送",ko:"스키 패키지+셔틀"}},{k:"official",n:"Official site",p:{en:"Resort &amp; shuttle info",ja:"リゾート・送迎情報",zh:"度假村与接送信息",ko:"리조트·셔틀 안내"}},{k:"viator",n:"Viator",p:{en:"Private ski day",ja:"貸切スキー",zh:"私人滑雪日",ko:"프라이빗 스키"}}]
+},
+{
+ id:"palace", emoji:"🏯", g:"linear-gradient(135deg,#6b5530,#c2a878)",
+ tag:{en:"History · Photo",ja:"歴史・写真",zh:"历史・拍照",ko:"역사·사진"},
+ title:{en:"Palaces &amp; Hanbok",ja:"宮殿と韓服",zh:"宫殿与韩服",ko:"궁궐 & 한복"},
+ area:{en:"Gyeongbokgung → Bukchon → Insadong",ja:"景福宮 → 北村 → 仁寺洞",zh:"景福宫 → 北村 → 仁寺洞",ko:"경복궁 → 북촌 → 인사동"},
+ dur:{en:"Half to full day · 5–6 h",ja:"半日〜終日 5〜6時間",zh:"半天至全天 5–6 小时",ko:"반나절~하루 5~6시간"},
+ budget:{en:"KRW 40,000–80,000 pp (est.)",ja:"1人 4〜8万ウォン（概算）",zh:"每人 4–8 万韩元（估算）",ko:"1인 4~8만 원(예상)"},
+ best:{en:"Photos, first trip",ja:"写真・初訪",zh:"拍照・初次来访",ko:"사진·첫 여행"},
+ stops:[
+  {t:"09:30", d:{en:"Hanbok rental by the palace gate — palace entry is free in hanbok",ja:"宮殿前で韓服レンタル — 韓服着用なら入場無料",zh:"宫门前租韩服 — 穿韩服入场免费",ko:"궁 앞 한복 대여 — 한복 착용 시 입장 무료"}},
+  {t:"10:00", d:{en:"Gyeongbokgung + royal guard ceremony (closed Tuesdays)",ja:"景福宮と守門将交代式（火曜休み）",zh:"景福宫与守门将换岗（周二闭馆）",ko:"경복궁 + 수문장 교대식 (화요일 휴무)"}},
+  {t:"13:00", d:{en:"Bukchon alleys — quiet hours are posted, keep voices low",ja:"北村の路地 — 静粛時間あり、声をひかえて",zh:"北村小巷 — 有静音时段，请轻声",ko:"북촌 골목 — 정숙 시간이 있으니 조용히"}},
+  {t:"15:30", d:{en:"Tea house in Insadong",ja:"仁寺洞の茶房",zh:"仁寺洞茶馆",ko:"인사동 찻집"}}
+ ],
+ partners:[{k:"klook",n:"Klook",p:{en:"Hanbok rental",ja:"韓服レンタル",zh:"韩服租赁",ko:"한복 대여"}},{k:"official",n:"Official site",p:{en:"Palace tickets &amp; hours",ja:"入場券・開館時間",zh:"门票与开放时间",ko:"입장권·관람시간"}},{k:"viator",n:"Viator",p:{en:"Palace history tour",ja:"宮殿歴史ツアー",zh:"宫殿历史讲解",ko:"궁궐 역사 투어"}}]
+},
+{
+ id:"night", emoji:"🌃", g:"linear-gradient(135deg,#1e2340,#5b6390)",
+ tag:{en:"Night · Food",ja:"夜・グルメ",zh:"夜游・美食",ko:"야경·야식"},
+ title:{en:"Night Market &amp; River",ja:"夜市と漢江",zh:"夜市与汉江",ko:"야시장 & 한강"},
+ area:{en:"Gwangjang → Namsan → Han River",ja:"広蔵市場 → 南山 → 漢江",zh:"广藏市场 → 南山 → 汉江",ko:"광장시장 → 남산 → 한강"},
+ dur:{en:"Evening · 5 h",ja:"夜 5時間",zh:"傍晚 5 小时",ko:"저녁 5시간"},
+ budget:{en:"KRW 35,000–70,000 pp (est.)",ja:"1人 3.5〜7万ウォン（概算）",zh:"每人 3.5–7 万韩元（估算）",ko:"1인 3.5~7만 원(예상)"},
+ best:{en:"Foodies, night owls",ja:"食べ歩き・夜型",zh:"吃货・夜猫子",ko:"먹방·야행성"},
+ stops:[
+  {t:"17:30", d:{en:"Gwangjang Market: bindaetteok and mayak gimbap",ja:"広蔵市場：ピンデトックと麻薬キンパ",zh:"广藏市场：绿豆煎饼与麻药紫菜包饭",ko:"광장시장: 빈대떡·마약김밥"}},
+  {t:"19:30", d:{en:"Namsan walk up, or N Seoul Tower observatory",ja:"南山散策、または Nソウルタワー展望台",zh:"南山散步，或 N 首尔塔观景台",ko:"남산 산책 또는 N서울타워 전망대"}},
+  {t:"21:00", d:{en:"Han River: cup ramyeon at a convenience store, river view",ja:"漢江：コンビニのカップ麺と夜景",zh:"汉江：便利店泡面配夜景",ko:"한강: 편의점 컵라면 + 야경"}},
+  {t:"22:30", d:{en:"Night bus back to the hotel",ja:"夜行バスで宿へ",zh:"夜班公交回酒店",ko:"심야버스로 숙소 복귀"}}
+ ],
+ partners:[{k:"viator",n:"Viator",p:{en:"Night market tour",ja:"夜市ツアー",zh:"夜市夜游",ko:"야시장 투어"}},{k:"klook",n:"Klook",p:{en:"N Seoul Tower ticket",ja:"Nソウルタワー券",zh:"N 首尔塔门票",ko:"N서울타워 입장권"}}]
+}
+];
+
+const SPOTS = [
+{
+ id:"seoul-table", emoji:"🍲", name:"Seoul Table", g:"linear-gradient(135deg,#8a3b2c,#c9724f)",
+ type:{en:"Korean homestyle",ja:"韓国家常料理",zh:"韩式家常菜",ko:"한식 백반"},
+ hood:{en:"Euljiro 3-ga · 4 min from exit 5",ja:"乙支路3街 5番出口から4分",zh:"乙支路3街 5号出口步行4分钟",ko:"을지로3가 5번 출구 4분"},
+ hours:{en:"11:30–22:00 · break 15:00–17:00 · closed Sun",ja:"11:30〜22:00（休憩15〜17時）日曜休",zh:"11:30–22:00 · 15:00–17:00 休息 · 周日休",ko:"11:30~22:00 · 브레이크 15:00~17:00 · 일요일 휴무"},
+ items:[
+  {en:"Kimchi stew",ja:"キムチチゲ",zh:"泡菜汤",ko:"김치찌개",d:{en:"Aged kimchi, pork belly and tofu, with rice",ja:"熟成キムチ、豚バラ、豆腐、ご飯付き",zh:"熟成泡菜、五花肉与豆腐，配米饭",ko:"묵은지, 삼겹살, 두부 — 공기밥 포함"},p:9000,sp:2,tags:["pork","soy"]},
+  {en:"Bulgogi",ja:"プルコギ",zh:"韩式烤牛肉",ko:"불고기",d:{en:"Soy-marinated beef, onion and glass noodles",ja:"醤油だれの牛肉、玉ねぎ、春雨",zh:"酱油腌牛肉、洋葱与粉丝",ko:"간장 양념 소고기, 양파, 당면"},p:15000,sp:0,tags:["beef","soy"]},
+  {en:"Bibimbap",ja:"ビビンバ",zh:"拌饭",ko:"비빔밥",d:{en:"Rice, seasonal namul, egg and gochujang",ja:"ご飯、季節のナムル、卵、コチュジャン",zh:"米饭、时令拌菜、鸡蛋与辣椒酱",ko:"밥, 계절 나물, 계란, 고추장"},p:10000,sp:1,tags:["egg","soy"]},
+  {en:"Seafood pancake",ja:"海鮮チヂミ",zh:"海鲜葱饼",ko:"해물파전",d:{en:"Squid, shrimp and chive, pan-fried crispy",ja:"イカ、エビ、ニラをカリッと焼く",zh:"鱿鱼、虾与韭菜，煎得酥脆",ko:"오징어, 새우, 쪽파 — 바삭하게"},p:14000,sp:0,tags:["shellfish","gluten"]},
+  {en:"Soybean paste stew",ja:"テンジャンチゲ",zh:"大酱汤",ko:"된장찌개",d:{en:"Doenjang, tofu and zucchini — vegetarian version available",ja:"テンジャン、豆腐、ズッキーニ — ベジ対応可",zh:"大酱、豆腐与西葫芦 — 可做纯素版",ko:"된장, 두부, 애호박 — 채식 버전 가능"},p:9000,sp:0,tags:["soy","vegan"]},
+  {en:"Sikhye",ja:"シッケ",zh:"甜米露",ko:"식혜",d:{en:"Sweet rice drink, served cold",ja:"甘い米の飲み物、冷やして",zh:"甜米饮，冰镇供应",ko:"달콤한 식혜, 차갑게"},p:3000,sp:0,tags:["vegan"]}
+ ]
+},
+{
+ id:"seongsu-ondo", emoji:"🥐", name:"Seongsu Ondo", g:"linear-gradient(135deg,#9a6a33,#d9ab6a)",
+ type:{en:"Bakery & café",ja:"ベーカリー＆カフェ",zh:"面包咖啡店",ko:"베이커리·카페"},
+ hood:{en:"Seongsu-dong · 6 min from exit 3",ja:"聖水洞 3番出口から6分",zh:"圣水洞 3号出口步行6分钟",ko:"성수동 3번 출구 6분"},
+ hours:{en:"09:00–20:00 · daily",ja:"9:00〜20:00 毎日",zh:"09:00–20:00 每天",ko:"09:00~20:00 · 연중무휴"},
+ items:[
+  {en:"Salt butter roll",ja:"塩バターロール",zh:"盐黄油卷",ko:"소금버터롤",d:{en:"Crisp outside, butter inside — the shop's signature",ja:"外はカリッ、中はバター — 看板商品",zh:"外脆内软，黄油香 — 招牌",ko:"겉은 바삭, 속은 버터 — 대표 메뉴"},p:4500,sp:0,tags:["gluten","milk"]},
+  {en:"Croissant",ja:"クロワッサン",zh:"可颂",ko:"크루아상",d:{en:"Baked twice a day, 10:00 and 15:00",ja:"1日2回焼き（10時・15時）",zh:"每天两次出炉（10:00、15:00）",ko:"하루 두 번 굽습니다 (10시·15시)"},p:4000,sp:0,tags:["gluten","milk"]},
+  {en:"Black sesame latte",ja:"黒ごまラテ",zh:"黑芝麻拿铁",ko:"흑임자 라떼",d:{en:"Roasted sesame, milk, no added sugar",ja:"炒りごま、ミルク、無糖",zh:"烘烤芝麻与牛奶，不加糖",ko:"볶은 흑임자, 우유, 무가당"},p:6000,sp:0,tags:["milk","nuts"]},
+  {en:"Strawberry cream cake",ja:"いちごのクリームケーキ",zh:"草莓奶油蛋糕",ko:"딸기 생크림 케이크",d:{en:"Seasonal — winter strawberries",ja:"季節限定 — 冬いちご",zh:"季节限定 — 冬季草莓",ko:"계절 한정 — 겨울 딸기"},p:7500,sp:0,tags:["gluten","milk","egg"]},
+  {en:"Vegan brownie",ja:"ヴィーガンブラウニー",zh:"纯素布朗尼",ko:"비건 브라우니",d:{en:"No egg, no dairy, walnut on top",ja:"卵・乳なし、くるみのせ",zh:"无蛋无奶，上面撒核桃",ko:"계란·유제품 없음, 호두 토핑"},p:5500,sp:0,tags:["vegan","nuts","gluten"]}
+ ]
+},
+{
+ id:"hongdae-pocha", emoji:"🍢", name:"Golmok Pocha", g:"linear-gradient(135deg,#4a2a4f,#a3689e)",
+ type:{en:"Street tent bar",ja:"屋台居酒屋",zh:"布帐马车",ko:"포차"},
+ hood:{en:"Hongdae · 3 min from exit 9",ja:"弘大 9番出口から3分",zh:"弘大 9号出口步行3分钟",ko:"홍대 9번 출구 3분"},
+ hours:{en:"18:00–02:00 · closed Mon",ja:"18:00〜翌2:00 月曜休",zh:"18:00–02:00 · 周一休",ko:"18:00~02:00 · 월요일 휴무"},
+ items:[
+  {en:"Kimchi pancake",ja:"キムチチヂミ",zh:"泡菜煎饼",ko:"김치전",d:{en:"Thick-cut, with aged kimchi",ja:"厚切り、熟成キムチ使用",zh:"厚切，使用熟成泡菜",ko:"도톰하게, 묵은지 사용"},p:13000,sp:2,tags:["gluten","shellfish"]},
+  {en:"Spicy chicken feet",ja:"鶏足の辛味炒め",zh:"辣鸡爪",ko:"닭발",d:{en:"Very spicy — order rice on the side",ja:"かなり辛い — ご飯を一緒に",zh:"相当辣 — 建议配米饭",ko:"아주 맵습니다 — 공기밥 추천"},p:15000,sp:3,tags:["spice"]},
+  {en:"Rolled omelette",ja:"卵焼き",zh:"鸡蛋卷",ko:"계란말이",d:{en:"With cheese or plain",ja:"チーズ入り or プレーン",zh:"可选芝士或原味",ko:"치즈 또는 기본"},p:12000,sp:0,tags:["egg","milk"]},
+  {en:"Tteokbokki",ja:"トッポッキ",zh:"辣炒年糕",ko:"떡볶이",d:{en:"Rice cake, fish cake, boiled egg",ja:"餅、さつま揚げ、ゆで卵",zh:"年糕、鱼饼、水煮蛋",ko:"떡, 어묵, 삶은 계란"},p:12000,sp:2,tags:["egg","shellfish"]}
+ ]
+}
+];
+
+const SURVIVAL = [
+{ic:"🚇", t:{en:"Transport",ja:"交通",zh:"交通",ko:"교통"},
+ b:{en:"Buy a T-money card at any convenience store or at the airport, then top it up with cash at the counter or a machine. Tap in and tap out on buses and the subway. Kakao T is the taxi app with an English mode — drivers rarely speak English, so keep the address written in Korean. The Airport Railroad (AREX) runs Incheon Airport to Seoul Station; the express skips stops, the all-stop train is cheaper.",
+    ja:"T-moneyカードはコンビニか空港で購入し、現金でチャージ（レジか券売機）。バス・地下鉄は乗る時と降りる時にタッチ。タクシーはKakao Tの英語モードが便利ですが、運転手は英語が苦手なので住所を韓国語で見せてください。空港鉄道（AREX）は仁川空港〜ソウル駅、直通は速く、一般は安いです。",
+    zh:"在便利店或机场买 T-money 卡，用现金在柜台或机器充值。公交和地铁上下车都要刷卡。打车用 Kakao T 的英文模式；司机很少会说英语，请把韩文地址写给他看。机场铁路（AREX）从仁川机场到首尔站，直达快、普通车便宜。",
+    ko:"티머니 카드는 편의점이나 공항에서 사고, 현금으로 충전합니다(계산대 또는 발매기). 버스·지하철은 탈 때와 내릴 때 모두 태그. 택시는 카카오T 영문 모드를 쓰고, 기사님이 영어를 잘 못 하시니 주소를 한국어로 보여 주세요. 공항철도(AREX)는 인천공항~서울역, 직통이 빠르고 일반열차가 쌉니다."},
+ tip:{en:"A physical card works on every phone. iPhone especially: mobile transit cards have limited support in Korea, so the plastic card is the safe choice.",ja:"実物カードはどの端末でも使えます。特にiPhoneは韓国でのモバイル交通カード対応が限られるため、実物カードが確実です。",zh:"实体卡任何手机都能用。韩国的手机交通卡对 iPhone 支持有限，建议直接买实体卡。",ko:"실물 카드는 어떤 폰에서도 됩니다. 특히 아이폰은 국내 모바일 교통카드 지원이 제한적이라 실물 카드가 안전합니다."}},
+
+{ic:"💳", t:{en:"Payment",ja:"支払い",zh:"支付",ko:"결제"},
+ b:{en:"Cards work almost everywhere, including contactless on buses, taxis and convenience stores. Alipay+ and WeChat Pay are accepted at many convenience stores, duty-free shops and big chains. Small markets and street stalls are often cash only. ATMs at convenience stores and banks take foreign cards. Keep your passport handy — tax refund kiosks at the airport need it.",
+    ja:"カードはほぼどこでも使えます（バス・タクシー・コンビニのタッチ決済含む）。Alipay+やWeChat Payは多くのコンビニ、免税店、大手チェーンで利用可。小さな市場や屋台は現金のみのことが多いです。ATMはコンビニ・銀行のものが海外カードに対応。免税還付はパスポートが必要です。",
+    zh:"银行卡几乎到处可用，包括公交、出租车和便利店的非接触支付。支付宝+ 与微信支付在很多便利店、免税店和连锁店可用。小市场和路边摊常只收现金。便利店与银行的 ATM 支持境外卡。办退税请随身带护照。",
+    ko:"카드는 거의 어디서나 됩니다(버스·택시·편의점 컨택리스 포함). 알리페이+·위챗페이는 편의점·면세점·대형 체인에서 많이 받습니다. 작은 시장과 노점은 현금만인 경우가 많습니다. 편의점·은행 ATM은 해외 카드가 됩니다. 환급은 여권이 필요합니다."},
+ tip:{en:"If an online shop asks for a Korean phone number or ID verification, it usually won't work for visitors — buy in person instead.",ja:"韓国の電話番号や本人認証を求めるオンライン決済は旅行者には通りません。店頭で買うのが確実です。",zh:"若网店要求韩国手机号或实名认证，访客通常无法通过 — 请到店购买。",ko:"한국 휴대폰 번호나 본인인증을 요구하는 온라인 결제는 여행자에게 막힙니다. 매장에서 사는 게 확실합니다."}},
+
+{ic:"🍽️", t:{en:"Food & reservations",ja:"食事と予約",zh:"餐饮与预订",ko:"음식·예약"},
+ b:{en:"Delivery apps and many online bookings need a Korean phone number and identity verification, which visitors usually cannot pass. Order at the counter, or ask the hotel front desk to call for you. Most chain restaurants have a tablet kiosk with an English button. Popular places use a queue app — put your name in, then walk around until your number comes up. Water is free at most restaurants and tipping is not expected.",
+    ja:"出前アプリや多くのネット予約は韓国の電話番号と本人認証が必要で、旅行者は通りません。カウンターで注文するか、ホテルのフロントに電話をお願いしましょう。大手チェーンはタブレット端末に英語ボタンがあります。人気店は順番待ちアプリに登録して周辺を散策。水は無料、チップは不要です。",
+    zh:"外卖应用和很多网上预订需要韩国手机号与实名认证，访客通常无法通过。请在柜台点单，或请酒店前台帮忙打电话。连锁店的自助点餐机多有英文按钮。热门餐厅用排队应用取号，取号后先附近逛逛。多数餐厅水免费，不用给小费。",
+    ko:"배달 앱과 온라인 예약 상당수는 한국 휴대폰 번호와 본인인증이 필요해 여행자는 막힙니다. 카운터에서 주문하거나 호텔 프런트에 전화를 부탁하세요. 프랜차이즈는 태블릿 키오스크에 영어 버튼이 있습니다. 인기 맛집은 대기 앱으로 번호를 받고 주변을 둘러보세요. 물은 대부분 무료, 팁은 없습니다."},
+ tip:{en:"A four-language QR menu (like the ones on the second tab) removes the guesswork — if a shop has one, start there.",ja:"4言語QRメニュー（2つ目のタブのような）があれば迷いません。あればまずそれを見て。",zh:"有四语二维码菜单（如第二个标签页）就不用猜 — 见到就先扫。",ko:"4개 언어 QR 메뉴(두 번째 탭)가 있으면 고민이 줄어듭니다. 있으면 먼저 스캔하세요."}},
+
+{ic:"📶", t:{en:"Getting online",ja:"通信",zh:"上网",ko:"인터넷·유심"},
+ b:{en:"An eSIM installed before you fly is the simplest option; physical SIMs and pocket Wi-Fi are rented at airport counters. Public Wi-Fi is fast and common in cafés, stations and convenience stores. For walking directions in Seoul, Naver Map and Kakao Map are far more reliable than Google Maps, which has limited route data here.",
+    ja:"出発前に設定するeSIMが一番簡単。実物SIMやポケットWi-Fiは空港カウンターでレンタルできます。カフェ・駅・コンビニの公衆Wi-Fiは速くて一般的。ソウルの徒歩ルートはNaverマップかKakaoマップがGoogleマップよりはるかに正確です。",
+    zh:"出发前装好 eSIM 最省事；实体 SIM 与随身 Wi-Fi 可在机场柜台租。咖啡店、车站、便利店公共 Wi-Fi 快且常见。在首尔步行导航，Naver 地图和 Kakao 地图比谷歌地图可靠得多。",
+    ko:"출발 전 eSIM을 설치하는 게 가장 간단합니다. 실물 유심·포켓 와이파이는 공항 카운터에서 빌립니다. 카페·역·편의점 공용 와이파이는 빠르고 흔합니다. 서울 도보 길찾기는 네이버 지도·카카오맵이 구글 지도보다 훨씬 정확합니다."},
+ tip:{en:"Screenshot your hotel's Korean address and the route from the nearest station before you leave Wi-Fi.",ja:"ホテルの韓国語住所と最寄駅からの道を、Wi-Fiがあるうちにスクショしておきましょう。",zh:"在有 Wi-Fi 时先截图酒店的韩文地址和从最近车站的走法。",ko:"와이파이가 있을 때 숙소의 한국어 주소와 역에서 오는 길을 캡처해 두세요."}},
+
+{ic:"🌡️", t:{en:"Winter basics",ja:"冬の基本",zh:"冬季常识",ko:"겨울 기본"},
+ b:{en:"December to February is dry and cold — minus 10°C is possible in the morning. Layering beats one heavy coat, because cafés, malls and subway cars are heated. Side-street ice is the real hazard: wear shoes with grip. Most shops open late, around 10–11 am. On Lunar New Year and Chuseok many small restaurants close for a day or two, while chains stay open.",
+    ja:"12〜2月は乾燥して寒く、朝は氷点下10度になることも。カフェ・モール・地下鉄は暖かいので重ね着が正解。危ないのは路地の凍結 — 滑りにくい靴を。店は10〜11時開店が多め。旧正月と秋夕は個人店が1〜2日休み、チェーンは営業します。",
+    zh:"12 月至 2 月干燥寒冷，清晨可能到零下 10 度。咖啡店、商场和地铁都有暖气，分层穿搭最实用。真正的危险是小巷结冰 — 请穿防滑鞋。多数店铺 10–11 点才开。春节与中秋，小店会休一两天，连锁店照常营业。",
+    ko:"12~2월은 건조하고 춥습니다. 아침에 영하 10도까지 갑니다. 카페·몰·지하철은 따뜻하니 겹쳐 입는 게 낫습니다. 진짜 위험은 골목 결빙 — 미끄럽지 않은 신발을 신으세요. 대부분 10~11시에 문을 엽니다. 설·추석에는 작은 식당이 하루이틀 쉬고 체인은 영업합니다."},
+ tip:{en:"A jjimjilbang or public bath is the cheapest way to warm up on a cold afternoon — bring a small towel if you can.",ja:"寒い午後はチムジルバンや公衆浴場が一番安上がり。小さなタオルがあると便利。",zh:"寒冷午后去汗蒸幕或公共浴场最省钱 — 方便的话自带小毛巾。",ko:"추운 오후엔 찜질방·목욕탕이 가장 저렴합니다. 작은 수건을 챙기면 편합니다."}},
+
+{ic:"🚨", t:{en:"If something goes wrong",ja:"トラブルのとき",zh:"遇到麻烦时",ko:"문제가 생겼을 때"},
+ b:{en:"Police 112, fire and ambulance 119 — both have interpretation on request. 1330 is the Korea Travel Hotline, 24 hours, in English, Japanese, Chinese and Russian: use it for lost items, taxi disputes and route questions. 1345 covers visas and stay. If your passport is lost, report it to police and call your embassy, then 1345.",
+    ja:"警察112、消防・救急119（通訳手配可）。1330は韓国観光公社の24時間ホットライン（英・日・中・露）で、忘れ物・タクシートラブル・道案内に使えます。1345はビザ・滞在。パスポートを失くしたら警察に届け、大使館と1345へ。",
+    zh:"报警 112，消防与急救 119（可要求翻译）。1330 是韩国旅游热线，24 小时提供英、日、中、俄语，处理遗失物品、出租车纠纷与路线问题。1345 负责签证与居留。护照丢失请先报警，再联系使馆和 1345。",
+    ko:"경찰 112, 소방·구급 119 — 통역을 요청할 수 있습니다. 1330은 관광통역안내 24시간(영·일·중·러)으로 분실물·택시 분쟁·길 안내에 쓰세요. 1345는 비자·체류. 여권을 잃으면 경찰 신고 후 대사관과 1345에 연락하세요."},
+ tip:{en:"Pharmacies are marked 약 — convenience stores sell basic medicine, and staff will usually point at the box for you.",ja:"薬局は「약」の看板。コンビニでも基本薬は買えます。",zh:"药店招牌写着「약」— 便利店也有基础药品。",ko:"약국은 '약' 표시입니다. 편의점에도 기본 상비약이 있습니다."}}
+];
+
+/* =========================================================
+   3. Six relay categories + stay / rental partner slots
+   ========================================================= */
+const CATS = [
+{id:"stay", no:"01", ic:"🏨", jump:"slots-stay",
+ title:{en:"Stays",ja:"宿泊",zh:"住宿",ko:"숙박"},
+ d:{en:"Which area to sleep in — Myeongdong, Hongdae, Seoul Station or Gangnam — with partner hotels, guesthouses and hanok stays.",
+    ja:"泊まるエリア選び — 明洞・弘大・ソウル駅・江南。ホテル、ゲストハウス、韓屋の提携枠。",
+    zh:"住哪个区域 — 明洞、弘大、首尔站或江南，合作酒店、民宿与韩屋。",
+    ko:"어디서 잘지 — 명동·홍대·서울역·강남. 제휴 호텔·게스트하우스·한옥."},
+ parts:[{k:"agoda",n:"Agoda"},{k:"booking",n:"Booking.com"},{k:"klook",n:"Klook Stays"}],
+ go:{en:"4 area slots",ja:"4エリアの枠",zh:"4 个区域合作位",ko:"권역 4곳 슬롯 보기"}},
+
+{id:"rent", no:"02", ic:"🎒", jump:"slots-rent",
+ title:{en:"Rentals · eSIM · Luggage",ja:"レンタル・eSIM・荷物",zh:"租赁 · eSIM · 行李",ko:"렌탈·eSIM·짐"},
+ d:{en:"Data before you land, a pocket Wi-Fi or SIM at the airport, luggage storage while you walk, and a ride into the city.",
+    ja:"着陸前の通信、空港でのポケットWi-Fi・SIM、散策中の手荷物預かり、市内への移動。",
+    zh:"落地前的流量、机场的随身 Wi-Fi 与 SIM、逛街时的行李寄存、进城的接送。",
+    ko:"비행 전 데이터, 공항에서 포켓 와이파이·유심, 걷는 동안 짐 보관, 시내로 들어오는 차."},
+ parts:[{k:"klook",n:"Klook"},{k:"airalo",n:"Airalo"},{k:"radical",n:"Radical Storage"}],
+ go:{en:"5 rental slots",ja:"5つのレンタル枠",zh:"5 个租赁合作位",ko:"렌탈 5개 슬롯 보기"}},
+
+{id:"food", no:"03", ic:"🍲", tab:"spots",
+ title:{en:"Restaurants",ja:"飲食店",zh:"餐厅",ko:"음식점"},
+ d:{en:"Three local shops already run our four-language QR menu with spice levels and allergens — scan at the table.",
+    ja:"3店が4言語QRメニュー（辛さ・アレルギー表示）を導入済み。席で読み取れます。",
+    zh:"三家小店已用上我们的四语二维码菜单（含辣度与过敏原），到店扫码即可。",
+    ko:"3곳이 4개 언어 QR 메뉴(맵기·알레르기 표시)를 이미 쓰고 있습니다. 매장에서 스캔하세요."},
+ parts:[], tabLabel:{en:"3 QR-menu shops",ja:"QRメニュー3店",zh:"3 家扫码菜单店",ko:"QR 메뉴 매장 3곳"},
+ go:{en:"3 QR-menu shops",ja:"QRメニュー3店",zh:"3 家扫码菜单店",ko:"QR 메뉴 매장 3곳"}},
+
+{id:"tour", no:"04", ic:"🎟️", tab:"hub", anchor:"courseGrid",
+ title:{en:"Tours &amp; Experiences",ja:"ツアー・体験",zh:"游览与体验",ko:"투어·체험"},
+ d:{en:"Five one-day routes — palaces, ski, night market, Seongsu and K-beauty — with times, a budget estimate and the partner page at every stop.",
+    ja:"5つの一日コース — 宮殿、スキー、夜市、聖水、K-ビューティー。時間・予算・提携ページ付き。",
+    zh:"五条一日路线 — 宫殿、滑雪、夜市、圣水与 K-美妆，含时间、预算与每站合作页面。",
+    ko:"하루 코스 5종 — 궁궐, 스키, 야시장, 성수, K-뷰티. 시간·예산·제휴 페이지까지."},
+ parts:[{k:"viator",n:"Viator"},{k:"klook",n:"Klook"}],
+ go:{en:"5 routes",ja:"5コース",zh:"5 条路线",ko:"코스 5종 보기"}},
+
+{id:"beauty", no:"05", ic:"💄", tab:"hub", anchor:"courseGrid",
+ title:{en:"Beauty &amp; Shopping",ja:"ビューティー・買い物",zh:"美妆与购物",ko:"뷰티·쇼핑"},
+ d:{en:"Skincare shopping in Myeongdong, a 90-minute makeup class in Seongsu, and the tax-refund desk at the airport.",
+    ja:"明洞でのスキンケア買い物、聖水の90分メイク教室、空港での免税還付。",
+    zh:"明洞护肤采购、圣水 90 分钟化妆课、机场退税。",
+    ko:"명동 스킨케어 쇼핑, 성수 90분 메이크업 클래스, 공항 세금 환급까지."},
+ parts:[{k:"klook",n:"Klook"},{k:"oliveyoung",n:"Olive Young"}],
+ go:{en:"K-beauty route",ja:"K-ビューティーコース",zh:"K-美妆路线",ko:"K-뷰티 코스 보기"}},
+
+{id:"survival", no:"06", ic:"🧭", tab:"survival",
+ title:{en:"Survival guide",ja:"旅の基本",zh:"旅行必备",ko:"생존 가이드"},
+ d:{en:"Transport, payment, food, getting online and winter basics — with 112 / 119 / 1330 one tap away.",
+    ja:"交通・支払い・食事・通信・冬の基本 — 112 / 119 / 1330 もワンタップ。",
+    zh:"交通、支付、餐饮、上网与冬季常识 — 112 / 119 / 1330 一键拨打。",
+    ko:"교통·결제·음식·인터넷·겨울 기본 — 112 / 119 / 1330 바로 걸기."},
+ parts:[],
+ go:{en:"5 topics · 6 hotlines",ja:"5項目・6つの連絡先",zh:"5 个主题 · 6 个热线",ko:"필수정보 5개 · 긴급 6개"}}
+];
+
+const STAY = [
+{id:"myeongdong", ic:"🏮",
+ name:{en:"Myeongdong",ja:"明洞",zh:"明洞",ko:"명동"},
+ meta:{en:"Central · shopping and street food at the door",ja:"中心部・買い物と屋台が目の前",zh:"市中心 · 购物与小吃就在门口",ko:"도심 · 쇼핑과 노점이 문 앞"},
+ why:{en:"First trip: Gyeongbokgung, the department stores and Gwangjang Market are one or two subway stops away.",
+      ja:"初訪に最適。景福宮・百貨店・広蔵市場まで地下鉄1〜2駅。",
+      zh:"初次来访：景福宫、百货与广藏市场只有一两站地铁。",
+      ko:"첫 여행: 경복궁·백화점·광장시장이 지하철 1~2정거장."},
+ area:{en:"Euljiro · Myeongdong",ja:"乙支路・明洞",zh:"乙支路 · 明洞",ko:"을지로·명동"},
+ night:"90,000–180,000", parts:[{k:"agoda",n:"Agoda"},{k:"booking",n:"Booking.com"}]},
+
+{id:"hongdae", ic:"🎧",
+ name:{en:"Hongdae",ja:"弘大",zh:"弘大",ko:"홍대"},
+ meta:{en:"Nightlife · busking street, 3 min from exit 9",ja:"夜の街・バスキング通り、9番出口から3分",zh:"夜生活 · 街头表演街，9 号出口 3 分钟",ko:"밤거리 · 버스킹 거리, 9번 출구 3분"},
+ why:{en:"Repeat visitors and night owls; the all-stop airport train comes here without a transfer.",
+      ja:"再訪・夜型の方に。空港鉄道の各駅停車で乗り換えなし。",
+      zh:"回头客与夜猫子；机场铁路普通车直达，无需换乘。",
+      ko:"재방문·야행성에게. 공항철도 일반열차로 환승 없이 옵니다."},
+ area:{en:"Hongdae · Yeonnam",ja:"弘大・延南",zh:"弘大 · 延南",ko:"홍대·연남"},
+ night:"70,000–140,000", parts:[{k:"agoda",n:"Agoda"},{k:"booking",n:"Booking.com"}]},
+
+{id:"seoulstation", ic:"🚄",
+ name:{en:"Seoul Station",ja:"ソウル駅",zh:"首尔站",ko:"서울역"},
+ meta:{en:"Transport hub · AREX express and KTX under one roof",ja:"交通拠点・AREX直通とKTXが同じ駅",zh:"交通枢纽 · 机场直通与 KTX 同站",ko:"교통 거점 · 공항직통·KTX 같은 역"},
+ why:{en:"An early train to Busan or Gangwon, or a late flight out: everything leaves from here.",
+      ja:"釜山・江原への朝の列車も、夜のフライトもここから。",
+      zh:"清晨去釜山或江原的火车、晚班机，都从这里出发。",
+      ko:"부산·강원 아침 기차도, 늦은 비행기도 여기서 출발합니다."},
+ area:{en:"Jung-gu · Seoul Station",ja:"中区・ソウル駅",zh:"中区 · 首尔站",ko:"중구·서울역"},
+ night:"80,000–150,000", parts:[{k:"agoda",n:"Agoda"},{k:"booking",n:"Booking.com"}]},
+
+{id:"gangnam", ic:"🏢",
+ name:{en:"Gangnam",ja:"江南",zh:"江南",ko:"강남"},
+ meta:{en:"Business · clinics, department stores, wide streets",ja:"ビジネス・クリニック、百貨店、大通り",zh:"商务 · 诊所、百货、宽阔街道",ko:"비즈니스 · 클리닉·백화점·대로"},
+ why:{en:"Meetings, department stores and upscale shopping; the airport limousine stops at most hotels here.",
+      ja:"商談、百貨店、高級ショッピング。空港リムジンがほとんどのホテルに停まります。",
+      zh:"会议、百货与高端购物；机场大巴在多数酒店停靠。",
+      ko:"미팅·백화점·고급 쇼핑. 공항 리무진이 대부분 호텔에 섭니다."},
+ area:{en:"Gangnam · Samseong",ja:"江南・三成",zh:"江南 · 三成",ko:"강남·삼성"},
+ night:"110,000–220,000", parts:[{k:"agoda",n:"Agoda"},{k:"booking",n:"Booking.com"}]}
+];
+
+const RNT = [
+{id:"esim", ic:"📶",
+ name:{en:"eSIM",ja:"eSIM",zh:"eSIM",ko:"eSIM"},
+ meta:{en:"Install before you fly · your own number stays",ja:"出発前に設定・自分の番号はそのまま",zh:"起飞前安装 · 保留自己的号码",ko:"비행 전 설치 · 기존 번호 그대로"},
+ why:{en:"The cheapest way to land connected: buy, scan the QR at home, switch it on when the plane lands.",
+      ja:"一番安く着陸時からつながる方法。自宅でQRを読み、着陸後にオンにするだけ。",
+      zh:"最便宜的落地即联网方式：购买、在家扫码、落地开机即用。",
+      ko:"가장 저렴하게 착륙과 동시에 연결되는 방법. 집에서 QR을 찍고, 내려서 켜면 됩니다."},
+ price:"4,000–12,000", unit:{en:"3–7 days",ja:"3〜7日",zh:"3–7 天",ko:"3~7일"},
+ get:{en:"Install at home",ja:"自宅で設定",zh:"在家安装",ko:"집에서 설치"},
+ parts:[{k:"klook",n:"Klook"},{k:"airalo",n:"Airalo"}]},
+
+{id:"wifi", ic:"📡",
+ name:{en:"Pocket Wi-Fi · SIM",ja:"ポケットWi-Fi・SIM",zh:"随身 Wi-Fi · SIM",ko:"포켓 와이파이·유심"},
+ meta:{en:"Airport counter pickup · good for groups and laptops",ja:"空港カウンター受取・グループやPCに",zh:"机场柜台取件 · 适合同行与笔记本",ko:"공항 카운터 수령 · 일행·노트북에 좋음"},
+ why:{en:"One device shares data with three or four phones; a physical SIM is the safe choice if your phone is locked.",
+      ja:"1台で3〜4台を共有。SIMロック端末なら実物SIMが確実です。",
+      zh:"一台设备可供三四部手机共享；手机有锁时选实体 SIM。",
+      ko:"한 대로 서너 대가 함께 씁니다. 잠긴 폰이면 실물 유심이 안전합니다."},
+ price:"3,000–5,000", unit:{en:"per day",ja:"1日",zh:"每天",ko:"1일"},
+ get:{en:"Incheon T1 / T2",ja:"仁川 T1 / T2",zh:"仁川 T1 / T2",ko:"인천 T1 / T2"},
+ parts:[{k:"klook",n:"Klook"}]},
+
+{id:"bag", ic:"🧳",
+ name:{en:"Luggage storage",ja:"手荷物預かり",zh:"行李寄存",ko:"짐 보관"},
+ meta:{en:"Station shops · drop the bags and walk free",ja:"駅前の店・荷物を預けて身軽に",zh:"车站小店 · 存包后轻装",ko:"역 앞 매장 · 짐 맡기고 가볍게"},
+ why:{en:"Most Seoul stations have a staffed storage shop, and hotels usually hold bags after check-out.",
+      ja:"ソウルの主要駅には有人の預かり所があります。チェックアウト後の預かりも多くのホテルで可能。",
+      zh:"首尔主要车站多有可寄放的店面；退房后多数酒店也能寄存。",
+      ko:"서울 주요 역에는 사람이 있는 보관 매장이 있고, 체크아웃 후 호텔 보관도 대부분 됩니다."},
+ price:"5,000–8,000", unit:{en:"per bag / day",ja:"1個・1日",zh:"每件 · 每天",ko:"1개·1일"},
+ get:{en:"Near stations",ja:"駅近く",zh:"车站附近",ko:"역 근처"},
+ parts:[{k:"radical",n:"Radical Storage"}]},
+
+{id:"transfer", ic:"🚐",
+ name:{en:"Airport transfer",ja:"空港送迎",zh:"机场接送",ko:"공항 픽업"},
+ meta:{en:"Private car · meets you at arrivals",ja:"貸切車・到着ロビーでお迎え",zh:"专车 · 在到达厅接机",ko:"프라이빗 차량 · 입국장에서 픽업"},
+ why:{en:"Worth it with two suitcases or a family; the AREX express train is the cheap alternative.",
+      ja:"スーツケース2個や家族連れなら。安く済ませるならAREX直通。",
+      zh:"带两件大行李或一家人时值得；想省钱就坐机场直通列车。",
+      ko:"캐리어 두 개나 가족이면 값어치가 있습니다. 아끼려면 공항직통열차."},
+ price:"70,000–120,000", unit:{en:"per car",ja:"1台",zh:"每车",ko:"1대"},
+ get:{en:"Book 1 day ahead",ja:"前日までに予約",zh:"提前一天预订",ko:"하루 전 예약"},
+ parts:[{k:"klook",n:"Klook"}]},
+
+{id:"car", ic:"🚗",
+ name:{en:"Car with a driver",ja:"運転手付きチャーター",zh:"带司机包车",ko:"기사 포함 차량"},
+ meta:{en:"Half day and full day · Gangwon, ski resorts, day trips",ja:"半日・終日・江原、スキー場、日帰り",zh:"半天 / 全天 · 江原、滑雪场、一日游",ko:"반나절·종일 · 강원·스키장·당일치기"},
+ why:{en:"Public transport to ski resorts and rural areas is thin in winter; a driver takes the transfer planning away.",
+      ja:"冬のスキー場や地方は公共交通が少なめ。運転手付きなら乗換計画が不要です。",
+      zh:"冬季去滑雪场与乡间公共交通稀少，配司机省去换乘规划。",
+      ko:"겨울 스키장·지방은 대중교통이 드뭅니다. 기사 포함이면 환승 계획이 필요 없습니다."},
+ price:"120,000+", unit:{en:"per day",ja:"1日",zh:"每天",ko:"1일"},
+ get:{en:"Book 2 days ahead",ja:"2日前までに",zh:"提前两天预订",ko:"이틀 전 예약"},
+ parts:[{k:"klook",n:"Klook"}]}
+];
+
+/* =========================================================
+   4. Rendering
+   ========================================================= */
+let LANG = "en";
+const t = k => (UI[LANG][k] !== undefined ? UI[LANG][k] : UI.en[k]);
+const pick = o => (o && (o[LANG] || o.en)) || "";
+
+function renderStatic(){
+  document.documentElement.lang = LANG === "zh" ? "zh-Hans" : LANG;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const v = t(el.dataset.i18n); if(v!=="") el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{
+    el.innerHTML = t(el.dataset.i18nHtml);
+  });
+  document.getElementById("heroTitle").innerHTML = t("heroTitle");
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
+  renderCats(); renderCourses(); renderStay(); renderRent(); renderSpots(); renderSurvival(); renderEmergency();
+  fbRender();
+}
+
+function renderCourses(){
+  const g = document.getElementById("courseGrid");
+  g.innerHTML = COURSES.map(c=>`
+    <article class="course">
+      <div class="cover" style="--g:${c.g}">
+        <span class="demo" style="position:static;background:rgba(255,255,255,.9);color:#2b2820">${pick(c.tag)}</span>
+        <span class="emoji">${c.emoji}</span>
+      </div>
+      <div class="course-body">
+        <h3>${pick(c.title)}</h3>
+        <p class="area">📍 ${pick(c.area)}</p>
+        <dl class="facts">
+          <div><dt>${t("lblDuration")}</dt><dd>${pick(c.dur)}</dd></div>
+          <div><dt>${t("lblBudget")}</dt><dd>${pick(c.budget)}</dd></div>
+          <div><dt>${t("lblBest")}</dt><dd>${pick(c.best)}</dd></div>
+        </dl>
+        <ol class="route">
+          ${c.stops.map(s=>`<li><span class="t">${s.t}</span><span>${pick(s.d)}</span></li>`).join("")}
+        </ol>
+        <div class="partners">
+          <div class="lbl">${t("lblBook")}</div>
+          <div class="pbtns">
+            ${c.partners.map(p=>`<a class="pbtn" href="#" data-partner="${p.k}" data-name="${p.n}" data-product="${pick(p.p)}">${p.n}${p.k==="official" ? "" : ` <sup>${t("aff")}</sup>`}<small>· ${pick(p.p)}</small></a>`).join("")}
+          </div>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+/* ---------- six categories, stays, rentals ---------- */
+const IS_WEB = (location.protocol === "http:" || location.protocol === "https:");
+function krw(s){ return LANG === "ko" ? s + "\uC6D0" : "KRW " + s; }
+function chip(parts, product){
+  return parts.map(p=>`<a class="pbtn" href="#" data-partner="${p.k}" data-name="${p.n}" data-product="${product}">${p.n} <sup>${t("aff")}</sup></a>`).join("");
+}
+function renderCats(){
+  const g = document.getElementById("catGrid");
+  g.innerHTML = CATS.map(c=>`
+    <article class="cat">
+      <span class="no">${c.no}</span>
+      <div class="ch"><span class="ic">${c.ic}</span><h4>${pick(c.title)}</h4></div>
+      <p class="d">${pick(c.d)}</p>
+      ${c.parts.length ? `<div class="parts">${chip(c.parts, pick(c.title))}</div>` : ""}
+      <button class="go" type="button" ${c.jump ? `data-jump="${c.jump}"` : `data-go="${c.tab}"${c.anchor ? ` data-anchor="${c.anchor}"` : ""}`}>${pick(c.go)} →</button>
+    </article>`).join("");
+  const n = CATS.reduce((s,c)=>s + c.parts.length, 0)
+          + STAY.reduce((s,x)=>s + x.parts.length, 0)
+          + RNT.reduce((s,r)=>s + r.parts.length, 0);
+  const cc = document.getElementById("catCount");
+  if(cc) cc.textContent = t("catCount").replace("{n}", String(n));
+}
+function renderStay(){
+  document.getElementById("stayGrid").innerHTML = STAY.map(s=>`
+    <article class="slot">
+      <div class="hh"><span class="ic">${s.ic}</span><div><h4>${pick(s.name)}</h4><div class="meta">${pick(s.meta)}</div></div></div>
+      <p class="why">${pick(s.why)}</p>
+      <dl class="kv">
+        <div><dt>${t("lblArea")}</dt><dd>${pick(s.area)}</dd></div>
+        <div><dt>${t("lblNight")}</dt><dd>${krw(s.night)}</dd></div>
+      </dl>
+      <div class="parts">${chip(s.parts, pick(s.name))}</div>
+    </article>`).join("");
+}
+function renderRent(){
+  document.getElementById("rentGrid").innerHTML = RNT.map(r=>`
+    <article class="slot">
+      <div class="hh"><span class="ic">${r.ic}</span><div><h4>${pick(r.name)}</h4><div class="meta">${pick(r.meta)}</div></div></div>
+      <p class="why">${pick(r.why)}</p>
+      <dl class="kv">
+        <div><dt>${t("lblEst")}</dt><dd>${krw(r.price)}</dd></div>
+        <div><dt>${t("lblUnit")}</dt><dd>${pick(r.unit)}</dd></div>
+        <div><dt>${t("lblGet")}</dt><dd>${pick(r.get)}</dd></div>
+      </dl>
+      <div class="parts">${chip(r.parts, pick(r.name))}</div>
+    </article>`).join("");
+}
+
+function money(n){
+  return LANG === "ko" ? n.toLocaleString("en-US") + "\uC6D0" : "KRW " + n.toLocaleString("en-US");
+}
+function priceRange(items){
+  const nums = items.map(i=>i.p).filter(n=>typeof n === "number");
+  const min = Math.min(...nums), max = Math.max(...nums);
+  if(min === max) return money(min);
+  return LANG === "ko"
+    ? min.toLocaleString("en-US") + "~" + max.toLocaleString("en-US") + "\uC6D0"
+    : "KRW " + min.toLocaleString("en-US") + "–" + max.toLocaleString("en-US");
+}
+
+function renderSpots(){
+  const g = document.getElementById("spotGrid");
+  g.innerHTML = SPOTS.map(s=>{
+    const names = s.items.slice(0,3).map(i=>i[LANG] || i.en).join(" · ");
+    return `
+    <article class="spot">
+      <div class="spot-cover" style="--g:${s.g}">
+        <span class="demo">${t("demo")}</span>
+        <span class="emoji" style="margin-left:auto">${s.emoji}</span>
+      </div>
+      <div class="spot-body">
+        <h3>${s.name}</h3>
+        <p class="meta">${pick(s.type)} · ${pick(s.hood)}</p>
+        <div class="hrs"><b>${t("hrsLbl")}</b><span>${pick(s.hours)}</span></div>
+        <p class="hl">${names} … <br><span style="color:#9a9082">${s.items.length} ${t("mItems")} · ${priceRange(s.items)}</span></p>
+        <div class="spot-links">
+          <button class="btn-menu" type="button" data-menu="${s.id}">${t("menuOpen")} →</button>
+          ${IS_WEB
+            ? `<a class="btn-sample" href="menu-sample/" target="_blank" rel="noopener">${t("menuSample")} ↗</a>`
+            : `<button class="btn-sample" type="button" data-sample="${s.id}">${t("menuSample")} →</button>`}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderSurvival(){
+  const g = document.getElementById("skGrid");
+  g.innerHTML = SURVIVAL.map(s=>`
+    <article class="sk">
+      <div class="hd"><span class="ico">${s.ic}</span><h3>${pick(s.t)}</h3></div>
+      <p>${pick(s.b)}</p>
+      <div class="tip">${pick(s.tip)}</div>
+    </article>`).join("");
+}
+
+function renderEmergency(){
+  const g = document.getElementById("emgGrid");
+  g.innerHTML = UI[LANG].emg.map(e=>`<a href="tel:${e.n}"><b>${e.n}</b><span>${e.t}</span></a>`).join("");
+}
+
+/* ---------- modal ---------- */
+const modal = document.getElementById("modal");
+const mTitle = document.getElementById("mTitle");
+const mSub = document.getElementById("mSub");
+const mBody = document.getElementById("mBody");
+
+function openModal(title, sub, html){
+  mTitle.innerHTML = title; mSub.innerHTML = sub || ""; mBody.innerHTML = html;
+  modal.classList.add("on"); document.body.style.overflow = "hidden";
+}
+function closeModal(){ modal.classList.remove("on"); document.body.style.overflow = ""; }
+document.getElementById("mClose").addEventListener("click", closeModal);
+modal.addEventListener("click", e=>{ if(e.target === modal) closeModal(); });
+document.addEventListener("keydown", e=>{ if(e.key === "Escape") closeModal(); });
+
+function openMenu(id, note){
+  const s = SPOTS.find(x=>x.id === id);
+  if(!s) return;
+  fbTarget = s.name;
+  const tg = UI[LANG].tags;
+  const rows = s.items.map(it=>{
+    const other = LANG === "en" ? it.ko : it.en;
+    return `<div class="mi">
+      <div class="nm">${it[LANG] || it.en}<span class="loc">${other}</span></div>
+      <div class="pr">${money(it.p)}</div>
+      <div class="ds">${pick(it.d)}</div>
+      <div class="tg">
+        ${it.sp ? `<span class="tag sp">${"🌶️".repeat(it.sp)} ${tg.spice}</span>` : ""}
+        ${it.tags.map(x=>`<span class="tag">${tg[x] || x}</span>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+  openModal(s.name, pick(s.type) + " · " + pick(s.hood),
+    rows +
+    `<div class="legend"><span>🌶️ ${t("mSpice")}</span><span>${Object.values(tg).slice(1).join(" · ")}</span></div>
+     <div class="menu-foot">${note ? note + "<br>" : ""}${t("mPrice")}<br>${t("mMenuFoot")}</div>`);
+}
+
+/* LIVE-TO-DO: every partner button carries data-partner (viator | klook | oliveyoung | official).
+   Before launch, swap the demo modal below for the real tracked URL of each partner,
+   e.g. btn.href = LINKS[btn.dataset.partner]. Keep the target=_blank + rel=noopener. */
+document.addEventListener("click", e=>{
+  const btn = e.target.closest(".pbtn");
+  if(btn){
+    e.preventDefault();
+    openModal(t("mPartner"), btn.dataset.name + " · " + btn.dataset.product,
+      `<p style="font-size:13.5px;color:#443f35">${t("mPartnerBody")}</p>
+       <div class="cta"><button class="btn btn-primary" type="button" onclick="closeModal()">${t("ok")}</button></div>`);
+    return;
+  }
+  const mb = e.target.closest("[data-menu]");
+  if(mb){ openMenu(mb.dataset.menu); return; }
+  const sb = e.target.closest("[data-sample]");
+  if(sb){ openMenu(sb.dataset.sample, t("sampleOnly")); return; }
+});
+
+document.getElementById("b2bBtn").addEventListener("click", ()=>{
+  openModal(t("mB2bTitle"), "ONGIL · Local QR menu", `<div style="font-size:13.5px;color:#443f35">${t("mB2bBody")}</div>
+    <div class="cta"><button class="btn btn-primary" type="button" onclick="closeModal()">${t("ok")}</button></div>`);
+});
+
+/* ---------- tabs ---------- */
+const panels = {hub:"panel-hub", spots:"panel-spots", survival:"panel-survival"};
+function go(tab, anchor){
+  fbPage = FB_META[tab] ? tab : "hub"; fbTarget = "";
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===tab)));
+  Object.entries(panels).forEach(([k,id])=>document.getElementById(id).classList.toggle("on", k===tab));
+  const bar = document.querySelector(".tabsbar");
+  const top = document.querySelector(".topbar").offsetHeight + bar.offsetHeight;
+  const target = (anchor && document.getElementById(anchor)) || bar;
+  const y = target.getBoundingClientRect().top + window.scrollY - top;
+  window.scrollTo({top:Math.max(0, y), behavior:"smooth"});
+  fbRender();
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click", ()=>go(b.dataset.tab)));
+document.addEventListener("click", e=>{
+  const g = e.target.closest("[data-go]");
+  if(g){ e.preventDefault(); go(g.dataset.go, g.dataset.anchor || ""); return; }
+  const j = e.target.closest("[data-jump]");
+  if(j){
+    const el = document.getElementById(j.dataset.jump);
+    if(el){ e.preventDefault(); el.scrollIntoView({behavior:"smooth", block:"start"}); }
+  }
+});
+
+/* =========================================================
+   5. Visitor feedback — anonymous, kept on the visitor's own device
+   기록팀 대장(records/visitor-feedback-log.csv)과 같은 컬럼으로 한 줄을 만든다.
+   No form, no server, no personal data: taps and the note live in localStorage only.
+   ========================================================= */
+const FB_META = {
+  hub:{nav:"navHub", cat:"코스·예약"},
+  spots:{nav:"navSpots", cat:"QR메뉴"},
+  survival:{nav:"navSurvival", cat:"여행필수정보"}
+};
+let fbPage = "hub";
+let fbTarget = "";
+
+function fbGet(k){ try{ return localStorage.getItem(k) || ""; }catch(e){ return ""; } }
+function fbSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+/*  웹 배포판(모달로 복사·메일 제보)은 브라우저에서만 의미가 있다 — 앱 화면은
+    클립보드가 없거나 거부되므로(pickle 미니앱) 기기 저장 쪽으로 떨어진다. */
+function fbCanCopy(){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText) return true;
+    return !!(document.queryCommandSupported && document.queryCommandSupported("copy"));
+  }catch(e){ return false; }
+}
+function fbWebUI(){ return IS_WEB && fbCanCopy(); }
+function fbNum(k){ const n = parseInt(fbGet(k), 10); return (isNaN(n) || n < 0) ? 0 : n; }
+function fbToday(){
+  const d = new Date(), p = n => (n < 10 ? "0" : "") + n;
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function fbVoteOf(){ return fbGet("ongil_feedback_vote_" + fbPage); }
+function fbReasonOf(){ return fbGet("ongil_feedback_reason_" + fbPage); }
+function fbNoteOf(){ return fbGet("ongil_feedback_note_" + fbPage); }
+
+/* CSV 유형 값은 기록팀 대장과 동일하게 만족/불만/번역오류/정보수정 넷만 쓴다 */
+function fbType(vote, reason){
+  if(vote === "helpful") return "만족";
+  if(reason === "translation") return "번역오류";
+  if(reason === "price" || reason === "info") return "정보수정";
+  return "불만";
+}
+function fbCSV(s){ return '"' + String(s).replace(/"/g, '""').replace(/[\r\n]+/g, " ") + '"'; }
+function fbRow(note){
+  const v = fbVoteOf() || "needsfix";
+  return [
+    fbToday(), LANG, FB_META[fbPage].cat, fbTarget || "페이지 전체",
+    fbType(v, fbReasonOf()), note ? fbCSV(note) : '""', "신규", ""
+  ].join(",");
+}
+function fbBump(type, d){
+  const k = type === "helpful" ? "ongil_feedback_helpful" : "ongil_feedback_needsfix";
+  fbSet("ongil_feedback_count", String(Math.max(0, fbNum("ongil_feedback_count") + d)));
+  fbSet(k, String(Math.max(0, fbNum(k) + d)));
+}
+function fbRender(){
+  const v = fbVoteOf(), r = fbReasonOf();
+  document.querySelectorAll("#fb .fb-btn").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.fb === v)));
+  document.querySelectorAll("#fb .fb-chip").forEach(c=>c.setAttribute("aria-pressed", String(c.dataset.reason === r)));
+  const panel = document.getElementById("fbPanel");
+  if(panel) panel.classList.toggle("on", !!v);
+  const reasons = document.getElementById("fbReasons");
+  if(reasons) reasons.hidden = (v !== "needsfix");
+  const save = document.getElementById("fbSave");
+  if(save) save.textContent = t(fbWebUI() ? "fbSend" : "fbSave");
+  const ta = document.getElementById("fbText");
+  if(ta && !ta.value) ta.value = fbNoteOf();
+  const msg = document.getElementById("fbMsg");
+  if(msg) msg.textContent = v ? t("fbSaved").replace("{n}", String(fbNum("ongil_feedback_count"))) : "";
+}
+function fbTap(type){
+  const prev = fbVoteOf();
+  if(prev !== type){
+    if(prev) fbBump(prev, -1);
+    fbBump(type, 1);
+    fbSet("ongil_feedback_vote_" + fbPage, type);
+  }
+  if(type === "helpful") fbSet("ongil_feedback_reason_" + fbPage, "");
+  fbSet("ongil_feedback_last", fbToday());
+  fbRender();
+}
+function fbPickReason(code){
+  fbSet("ongil_feedback_reason_" + fbPage, fbReasonOf() === code ? "" : code);
+  fbSet("ongil_feedback_last", fbToday());
+  fbRender();
+}
+function fbSaveNote(){
+  const ta = document.getElementById("fbText");
+  const note = ta ? ta.value.trim().slice(0, 600) : "";
+  fbSet("ongil_feedback_note_" + fbPage, note);
+  fbSet("ongil_feedback_last", fbToday());
+  if(fbWebUI()){ fbOpenSend(note); return; }   /* 웹 배포판: 복사·메일 제보 모달로 연결 */
+  fbRender();
+  fbFlash(t("fbThanks"));
+}
+let fbFlashTimer = 0;
+function fbFlash(text){
+  const msg = document.getElementById("fbMsg");
+  if(!msg) return;
+  msg.textContent = text;
+  clearTimeout(fbFlashTimer);
+  fbFlashTimer = setTimeout(fbRender, 2600);
+}
+function fbOpenSend(note){
+  const v = fbVoteOf() || "needsfix";
+  const head = (v === "helpful" ? "👍 " + t("fbHelpful") : "👎 " + t("fbNeedsFix")) +
+               " · " + t(FB_META[fbPage].nav) + (fbTarget ? " · " + fbTarget : "");
+  openModal(t("fbSendTitle"), t("fbSendSub"),
+    `<p class="fb-sum" id="fbSum"></p>
+     <span class="fb-lbl">${t("fbRecLbl")}</span>
+     <textarea class="fb-code" id="fbCode" readonly rows="4" spellcheck="false"></textarea>
+     <div class="cta"><button class="btn btn-primary" type="button" id="fbCopy">${t("fbCopy")}</button>
+       <button class="btn btn-line" type="button" id="fbClose">${t("ok")}</button></div>
+     <p class="fb-guide">${t("fbGuide")}</p>`);
+  document.getElementById("fbSum").textContent = head;
+  const code = document.getElementById("fbCode");
+  code.value = fbRow(note);
+  document.getElementById("fbCopy").addEventListener("click", function(){ fbCopy(this, code); });
+  document.getElementById("fbClose").addEventListener("click", closeModal);
+}
+function fbCopy(btn, code){
+  const done = ()=>{ btn.textContent = t("fbCopied"); };
+  const fallback = ()=>{
+    try{
+      code.focus(); code.select();
+      if(document.execCommand("copy")) done(); else btn.textContent = t("fbManual");
+    }catch(e){ btn.textContent = t("fbManual"); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code.value).then(done, fallback);
+  } else { fallback(); }
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("#fb [data-fb]");
+  if(b){ fbTap(b.dataset.fb); return; }
+  const c = e.target.closest("#fb [data-reason]");
+  if(c){ fbPickReason(c.dataset.reason); return; }
+  if(e.target.closest("#fbSave")){ fbSaveNote(); return; }
+});
+
+/* ---------- language ---------- */
+function setLang(l){
+  LANG = l;
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===l)));
+  try{ localStorage.setItem("ongil.long", l); }catch(e){}
+  renderStatic();
+}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click", ()=>setLang(b.dataset.lang)));
+
+let saved = "en";
+try{ saved = localStorage.getItem("ongil.long") || "en"; }catch(e){}
+setLang(UI[saved] ? saved : "en");
+
+/* ---------- PWA: service worker + install button ---------- */
+(function(){
+  try{
+    if("serviceWorker" in navigator && IS_WEB){
+      window.addEventListener("load", function(){
+        navigator.serviceWorker.register("sw.js").catch(function(){});
+      });
+    }
+  }catch(e){}
+  var deferred = null;
+  var btn = document.getElementById("installBtn");
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault(); deferred = e;
+    if(btn) btn.classList.add("on");
+  });
+  if(btn) btn.addEventListener("click", function(){
+    if(!deferred) return;
+    deferred.prompt();
+    var p = deferred.userChoice;
+    if(p && p.finally) p.finally(function(){ deferred = null; btn.classList.remove("on"); });
+    else { deferred = null; btn.classList.remove("on"); }
+  });
+  window.addEventListener("appinstalled", function(){ if(btn) btn.classList.remove("on"); });
+})();
+</script>
+</body>
+</html>

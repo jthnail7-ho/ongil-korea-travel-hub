@@ -1,0 +1,6 @@
+# ONGIL Seoul — static site
+# No sitemap yet: add "Sitemap: https://<your-domain>/sitemap.xml" after the domain is fixed.
+User-agent: *
+Allow: /
+
+# Keep crawlers out of nothing for now; all pages are public marketing pages.
