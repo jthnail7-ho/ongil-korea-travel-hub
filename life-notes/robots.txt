@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /ongil-korea-travel-hub/life-notes/
+
+Sitemap: https://jthnail7-ho.github.io/ongil-korea-travel-hub/life-notes/sitemap.xml
