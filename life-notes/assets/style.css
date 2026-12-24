@@ -24,6 +24,8 @@
 
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
+[id], h2, h3 { scroll-margin-top: 84px; }
+
 body {
   margin: 0;
   background: var(--bg);
